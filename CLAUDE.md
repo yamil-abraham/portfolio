@@ -1,0 +1,35 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+@AGENTS.md
+
+## Overview
+
+Personal portfolio for Yamil Abraham (AI Engineer). Next.js 16 (App Router, Cache Components on), TypeScript, Tailwind CSS v4 (configured in `app/globals.css` with `@theme`, no tailwind.config), Motion (`motion/react`), deployed on Vercel. English only. The plan, the decisions made so far and the list of things still needed from the user live in `docs/ROADMAP.md`; read it before starting new work.
+
+Next.js 16 differs from older versions: check `node_modules/next/dist/docs/` before using an API you're unsure of (see AGENTS.md).
+
+## Commands
+
+```bash
+npm run dev            # dev server
+npm run build          # production build (also generates the route types used by LayoutProps)
+npm run lint           # eslint
+npx tsc --noEmit       # typecheck
+npx prettier --write . # format (no semicolons, single quotes, Tailwind class sorting)
+```
+
+There is no test suite yet.
+
+## Architecture
+
+- **All content lives in `content/profile.ts`**: profile, experience, projects, skills, education. Every section component reads from it, and `profileAsText()` turns it into the plain text the chat assistant is grounded on. To update the site, edit this file; don't hardcode content in components.
+- **Layout** (`app/page.tsx`): two columns on large screens. `components/Intro.tsx` is the sticky left column (name, CTAs, `SectionNav` scroll spy, socials); the right column stacks the sections. On mobile it stacks into one column and `SectionHeading` becomes a sticky header. Section ids (`ask`, `about`, `experience`, `projects`, `skills`, `contact`) are shared by `SectionNav`, the chat prompt and `RichText`'s anchor links; keep them in sync.
+- **Chat** (`components/AskMe.tsx` → `app/api/chat/route.ts`): streams plain text from the Anthropic SDK (`claude-haiku-5-5` by default, `CHAT_MODEL` overrides it) with the system prompt from `lib/chat-prompt.ts`, which must stay byte-stable for prompt caching. Without `ANTHROPIC_API_KEY` the route returns 503 and the UI shows an offline message. Answers are rendered by `components/RichText.tsx`, a small safe Markdown subset (never inject HTML).
+- **Contact form** (`components/Contact.tsx` → `app/api/contact/route.ts`): validates with zod, has a honeypot field, and sends through Resend. Without `RESEND_API_KEY` and `CONTACT_TO_EMAIL` it returns 503.
+- `lib/rate-limit.ts` is a best-effort in-memory limiter (per serverless instance), not a hard cap.
+- `/resume` redirects to `RESUME_URL` (set in `next.config.ts`); the Download CV button points there.
+- `app/icon.tsx` and `app/opengraph-image.tsx` generate the favicon and the link-preview image.
+
+Environment variables are documented in `.env.example`.
