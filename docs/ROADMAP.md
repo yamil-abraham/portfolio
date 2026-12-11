@@ -131,6 +131,12 @@ Se toman como referencia patrones probados:
 
 ## Progreso
 
+**2026-12-11, calidad (rama `redesign`):**
+- Lighthouse: de 95/97/100/100 a 100/100/100 (velocidad, accesibilidad, buenas prácticas) en celular y escritorio. Se subió el contraste del texto gris chico, se ajustó el tamaño del avatar y el CSS va dentro del HTML (`experimental.inlineCss`).
+- Vercel Analytics y Speed Insights instalados en `app/layout.tsx`. Falta activarlos en el dashboard (Analytics → Enable, Speed Insights → Enable).
+- Tests de humo con Playwright (`tests/smoke.spec.ts`, 7 casos en escritorio y celular) y CI en GitHub Actions (lint, tipos, build, tests) en cada push.
+- Resend: dominio `yamilabraham.com` creado (id 06e4e4cd-cda4-48fa-8729-26de8c176555). DNS cargados: DKIM, TXT `send` y CNAME `rsend`. Falta el MX `send` → `feedback-smtp.us-east-1.amazonses.com` (prioridad 10), verificar el dominio en Resend y poner `CONTACT_FROM_EMAIL="Portfolio <hello@yamilabraham.com>"` en Vercel.
+
 **2026-12-11, publicado en `main` (https://yamil-abraham.vercel.app):**
 - Chat con Groq, limitado a preguntas sobre el perfil (rechaza clima, matemática, código, cambios de instrucciones, etc.).
 - Contenido actualizado con el CV nuevo: puesto de IoT Engineer en Exomindset (mayo 2026) y el proyecto OEE de Pertrak. RankAbove figura en producción como beta cerrada.
