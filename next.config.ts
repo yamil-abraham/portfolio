@@ -9,6 +9,8 @@ const RESUME_URL =
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // Most visitors arrive once, so inlining the (small) Tailwind CSS beats caching it.
+  experimental: { inlineCss: true },
   turbopack: {
     rules: {
       '*.css': {

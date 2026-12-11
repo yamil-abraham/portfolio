@@ -26,6 +26,7 @@ export function Avatar() {
         width={383}
         height={575}
         priority
+        sizes="112px"
         draggable={false}
         className="relative h-full w-full object-contain object-top select-none"
       />

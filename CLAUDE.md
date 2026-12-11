@@ -16,11 +16,13 @@ Next.js 16 differs from older versions: check `node_modules/next/dist/docs/` bef
 npm run dev            # dev server
 npm run build          # production build (also generates the route types used by LayoutProps)
 npm run lint           # eslint
-npx tsc --noEmit       # typecheck
+npm run typecheck      # tsc --noEmit
+npm run test:e2e       # Playwright smoke tests (needs `npm run build` first)
+npx playwright test -g "project filters"  # run a single test
 npx prettier --write . # format (no semicolons, single quotes, Tailwind class sorting)
 ```
 
-There is no test suite yet.
+Smoke tests live in `tests/` and run against `next start` with the API keys blanked, so the chat and contact form stay offline (no Groq or Resend calls). Locally, set `PLAYWRIGHT_CHROMIUM_PATH` to use an installed Chromium instead of `npx playwright install`. CI (`.github/workflows/ci.yml`) runs lint, typecheck, build and the tests on every push.
 
 ## Architecture
 
@@ -30,6 +32,7 @@ There is no test suite yet.
 - **Contact form** (`components/Contact.tsx` → `app/api/contact/route.ts`): validates with zod, has a honeypot field, and sends through Resend. Without `RESEND_API_KEY` and `CONTACT_TO_EMAIL` it returns 503.
 - `lib/rate-limit.ts` is a best-effort in-memory limiter (per serverless instance), not a hard cap.
 - `/resume` redirects to `RESUME_URL` (set in `next.config.ts`); the Download CV button points there.
-- `app/icon.tsx` and `app/opengraph-image.tsx` generate the favicon and the link-preview image.
+- `app/icon.tsx` and `app/opengraph-image.tsx` generate the favicon and the link-preview image. Vercel Analytics and Speed Insights are mounted in `app/layout.tsx`.
+- The site lives at yamilabraham.com; `next.config.ts` redirects the old `yamil-abraham.vercel.app` host there.
 
 Environment variables are documented in `.env.example`.

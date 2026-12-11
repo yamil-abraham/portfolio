@@ -1,0 +1,73 @@
+import { expect, test } from '@playwright/test'
+
+test('home page renders every section without errors', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  page.on('console', (m) => {
+    // Failed requests are checked below, where the URL is known.
+    if (m.type() === 'error' && !m.text().startsWith('Failed to load resource'))
+      errors.push(m.text())
+  })
+  page.on('response', (r) => {
+    // Vercel Analytics scripts only exist on Vercel, so they 404 locally.
+    if (r.status() >= 400 && !r.url().includes('/_vercel/')) errors.push(`${r.status()} ${r.url()}`)
+  })
+
+  await page.goto('/')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Yamil Abraham')
+  for (const id of ['ask', 'about', 'experience', 'projects', 'skills', 'contact']) {
+    await expect(page.locator(`#${id}`)).toBeAttached()
+  }
+  await expect(page.getByRole('link', { name: /download cv/i })).toHaveAttribute('href', '/resume')
+  expect(errors).toEqual([])
+})
+
+test('experience entries expand and collapse', async ({ page }) => {
+  await page.goto('/')
+  const experience = page.locator('#experience')
+  const fulcrum = experience.getByRole('button', { name: /Fulcrum Digital/ })
+  await expect(fulcrum).toHaveAttribute('aria-expanded', 'true')
+
+  const webee = experience.getByRole('button', { name: /Webee/ })
+  await webee.click()
+  await expect(webee).toHaveAttribute('aria-expanded', 'true')
+  await expect(experience.getByText(/piglet crushing events/)).toBeVisible()
+  await expect(fulcrum).toHaveAttribute('aria-expanded', 'false')
+})
+
+test('project filters show the matching projects', async ({ page }) => {
+  await page.goto('/')
+  const projects = page.locator('#projects')
+  await expect(projects.getByRole('heading', { name: 'RankAbove.ai' })).toBeVisible()
+
+  await projects.getByRole('button', { name: 'IoT & Edge' }).click()
+  await expect(projects.getByRole('heading', { name: /Pertrak/ })).toBeVisible()
+  await expect(projects.getByRole('heading', { name: 'RankAbove.ai' })).toHaveCount(0)
+})
+
+test('chat shows the offline message when no model is configured', async ({ page }) => {
+  await page.goto('/')
+  const ask = page.locator('#ask')
+  await ask.getByRole('list', { name: 'Suggested questions' }).getByRole('button').first().click()
+  await expect(ask.getByText(/taking a short break/)).toBeVisible()
+})
+
+test('chat API answers 503 when no model is configured', async ({ request }) => {
+  const res = await request.post('/api/chat', {
+    data: { messages: [{ role: 'user', content: 'hi' }] },
+  })
+  expect(res.status()).toBe(503)
+})
+
+test('contact API validates input', async ({ request }) => {
+  const res = await request.post('/api/contact', {
+    data: { name: '', email: 'not-an-email', message: 'hi' },
+  })
+  expect(res.status()).toBe(400)
+})
+
+test('/resume redirects to the CV', async ({ request }) => {
+  const res = await request.get('/resume', { maxRedirects: 0 })
+  expect(res.status()).toBe(307)
+  expect(res.headers().location).toContain('drive.google.com')
+})
