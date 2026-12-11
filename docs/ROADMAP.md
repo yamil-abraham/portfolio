@@ -109,10 +109,10 @@ Se toman como referencia patrones probados:
 ## Pendientes del usuario (se consiguen al final, antes de publicar)
 
 - [ ] **Foto actual** (si no hay, se usa la de imgur `1XnLkCl.png`)
-- [ ] **PDF del CV actualizado** o link de descarga para el botón "Download CV"
+- [ ] **PDF del CV actualizado** o link de descarga para el botón "Download CV" (`RESUME_URL` en Vercel; el texto del sitio ya está al día con el CV del 2026-12-11)
 - [x] **Chat:** se eligió Groq gratis (`openai/gpt-oss-120b`). Límites del plan gratuito: ~8K tokens/min y 200K/día (unas 2 preguntas por minuto). Claude Haiku 5.5 queda como alternativa cargando `ANTHROPIC_API_KEY`.
-- [ ] **Cargar en Vercel** `GROQ_API_KEY`, `RESEND_API_KEY` (Sensitive) y `CONTACT_TO_EMAIL`. El conector y la CLI de Vercel de esta Mac no tienen permiso sobre el proyecto `portfolio-3yax`; hay que cargarlas desde el dashboard.
-- [ ] **Rotar las keys de Resend y Groq** (se pegaron en el chat) una vez que todo funcione.
+- [x] **Cargadas en Vercel** `GROQ_API_KEY`, `RESEND_API_KEY` (Sensitive) y `CONTACT_TO_EMAIL`, para production y preview.
+- [x] ~~Rotar las keys de Resend y Groq~~: Yamil decidió conservarlas.
 - [x] **Resend:** cuenta creada con yamilabraham94@gmail.com (sin dominio propio solo puede enviar a ese email)
 - [ ] **Dominio:** comprar `yamilabraham.com` y avisar, para configurarlo en Vercel con redirects 301 desde los `*.vercel.app`
 - [ ] **Capturas** de RankAbove y Learniverse (alternativa: las tomamos de los sitios en vivo)
@@ -131,6 +131,12 @@ Se toman como referencia patrones probados:
 
 ## Progreso
 
+**2026-12-11, publicado en `main` (https://yamil-abraham.vercel.app):**
+- Chat con Groq, limitado a preguntas sobre el perfil (rechaza clima, matemática, código, cambios de instrucciones, etc.).
+- Contenido actualizado con el CV nuevo: puesto de IoT Engineer en Exomindset (mayo 2026) y el proyecto OEE de Pertrak. RankAbove figura en producción como beta cerrada.
+- Verificado en producción: home, chat, rechazo fuera de tema, /resume (307), imagen OG (200) y validación del formulario.
+
+
 **2026-12-10, rama `redesign` (sin commitear ni publicar):**
 - Sesiones 2–4 completas: base nueva (Next.js 16, TypeScript, Tailwind 4, Motion), `content/profile.ts` armado desde el CV, y todas las secciones (intro fija, chat, about con números, experiencia expandible, proyectos con filtros, skills/educación y contacto con vista previa de código).
 - El chat (sesión 7) ya está programado: Claude Haiku 5.5 con streaming, grounding en `content/profile.ts`, prompt caching y rate limit. Falta la API key para probarlo con respuestas reales.
@@ -143,4 +149,4 @@ Se toman como referencia patrones probados:
 2. Cargar las API keys en Vercel, probar el chat con preguntas reales y ajustar el prompt.
 3. Sesión 5: pulido (stickers arrastrables de auriculares y teléfono en `public/images/`, microinteracciones) y capturas de RankAbove y Learniverse para sus cards.
 4. Sesión 6: Lighthouse, accesibilidad, Vercel Analytics, tests de humo con Playwright y CI.
-5. Merge a `main` y publicación; después, dominio y redirects.
+5. ~~Merge a `main` y publicación~~ (hecho el 2026-12-11). Falta el dominio y los redirects.
