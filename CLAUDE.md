@@ -16,7 +16,7 @@ Next.js 16 differs from older versions: check `node_modules/next/dist/docs/` bef
 npm run dev            # dev server
 npm run build          # production build (also generates the route types used by LayoutProps)
 npm run lint           # eslint
-npm run typecheck      # tsc --noEmit
+npm run typecheck      # next typegen + tsc --noEmit
 npm run test:e2e       # Playwright smoke tests (needs `npm run build` first)
 npx playwright test -g "project filters"  # run a single test
 npx prettier --write . # format (no semicolons, single quotes, Tailwind class sorting)
