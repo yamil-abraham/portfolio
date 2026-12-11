@@ -96,7 +96,7 @@ Se toman como referencia patrones probados:
 2. **EY Capital Edge Assistant + generadores multi-agente** (Globant): 4M+ embeddings; redacción de documentos que pasa de días a horas.
 3. **Asistente LLM on-premise para Airbus** (Band of Coders): Ollama, Llama y GPU local, sin datos que salgan de la red.
 4. **Asistente para el personal de Hard Rock Hotels** (Perpetual Labs): RAG full stack, desplegado en 2 hoteles.
-5. **Learniverse** (tesis, código abierto): plataforma educativa gamificada con avatares 3D y feedback con GPT. Demo en https://learniverse.vercel.app y repo github.com/yamil-abraham/learniverse. Ojo: el `homepage` del repo apunta a learniverseapp.com, que no resuelve.
+5. **Learniverse** (tesis, código abierto): plataforma educativa gamificada con avatares 3D y feedback con GPT. Repo github.com/yamil-abraham/learniverse. Ojo: el `homepage` del repo apunta a learniverseapp.com, que no resuelve.
 6. **GEIA: gateway multi-proveedor con LiteLLM** (Globant).
 7. **Chatbots RAG para el sector público y educación en EE. UU.** (Synergise).
 8. **Visión por computadora en Jetson Nano: detección de aplastamiento de lechones** (Webee), más asset tracking.
@@ -116,7 +116,7 @@ Se toman como referencia patrones probados:
 - [x] **Resend:** cuenta creada con yamilabraham94@gmail.com (sin dominio propio solo puede enviar a ese email)
 - [x] **Dominio:** `yamilabraham.com` comprado en Vercel (2026-12-11), con `www` y `yamil-abraham.vercel.app` redirigiendo (308). Falta: activar la renovación automática y retirar `portfolio-yamil-abraham.vercel.app` (el proyecto viejo, que sigue mostrando el sitio de 2023).
 - [ ] **Capturas** de RankAbove y Learniverse (alternativa: las tomamos de los sitios en vivo)
-- [ ] **Repo learniverse:** corregir el `homepage` (apunta a learniverseapp.com, que no resuelve) → https://learniverse.vercel.app
+- [ ] **Learniverse:** `learniverse.vercel.app` es de otra persona (se quitó el link del portfolio el 2026-12-11). El demo real usa `learniverseapp.com`, que venció el 2026-10-14 (redemption period). Decidir: recuperar el dominio o asignar otro (p. ej. `learniverse.yamilabraham.com`) y volver a poner el link "Live demo".
 - [ ] **GitHub:** actualizar el link del perfil al dominio nuevo
 
 ## Sitios de referencia (verificados el 2026-12-10)

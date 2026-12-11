@@ -364,13 +364,10 @@ export const projects: Project[] = [
       'Math practice for kids aged 9–11 is hard to keep engaging, and teachers need to see who is struggling.',
     solution:
       'A gamified learning platform with 3D avatars, adaptive difficulty and GPT-powered feedback and hints, plus a teacher analytics dashboard.',
-    impact: 'Delivered as my AI & Robotics degree project, live and open source.',
+    impact: 'Delivered as my AI & Robotics degree project and released as open source.',
     metric: 'Open source',
     tech: ['Next.js', 'TypeScript', 'React Three Fiber', 'OpenAI', 'Postgres', 'Tailwind'],
-    links: [
-      { label: 'Live demo', href: 'https://learniverse.vercel.app' },
-      { label: 'GitHub', href: 'https://github.com/yamil-abraham/learniverse' },
-    ],
+    links: [{ label: 'GitHub', href: 'https://github.com/yamil-abraham/learniverse' }],
     featured: true,
   },
   {
