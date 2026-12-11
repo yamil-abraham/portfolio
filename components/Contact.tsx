@@ -174,7 +174,9 @@ export function Contact() {
           </button>
           <p role="status" aria-live="polite" className="min-h-5 text-sm">
             {status.state === 'sent' && (
-              <span className="text-emerald-300">Thanks! Your message is on its way.</span>
+              <span className="text-emerald-300">
+                Thanks! Your message is on its way, and a confirmation is heading to your inbox.
+              </span>
             )}
             {status.state === 'error' && <span className="text-rose-300">{status.message}</span>}
           </p>

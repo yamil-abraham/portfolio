@@ -1,5 +1,7 @@
 import { Resend } from 'resend'
 import { z } from 'zod'
+import { profile } from '@/content/profile'
+import { confirmationEmail, notificationEmail } from '@/lib/contact-emails'
 import { clientIp, rateLimit } from '@/lib/rate-limit'
 
 const ContactSchema = z.object({
@@ -29,14 +31,14 @@ export async function POST(request: Request) {
     )
   }
 
-  const { name, email, message } = parsed.data
+  const contact = parsed.data
+  const from = process.env.CONTACT_FROM_EMAIL
   const resend = new Resend(apiKey)
   const { error } = await resend.emails.send({
-    from: process.env.CONTACT_FROM_EMAIL || 'Portfolio <onboarding@resend.dev>',
+    from: from || 'Portfolio <onboarding@resend.dev>',
     to,
-    replyTo: email,
-    subject: `Portfolio message from ${name}`,
-    text: `From: ${name} <${email}>\n\n${message}`,
+    replyTo: contact.email,
+    ...notificationEmail(contact),
   })
 
   if (error) {
@@ -45,6 +47,20 @@ export async function POST(request: Request) {
       { error: 'Your message could not be sent. Please email me directly.' },
       { status: 502 },
     )
+  }
+
+  // Resend's shared test sender can only write to the account owner, so the
+  // confirmation needs a verified domain in CONTACT_FROM_EMAIL. Replies to it
+  // go to Yamil's inbox. A failure here doesn't fail the request: the message
+  // was already delivered.
+  if (from) {
+    const { error: confirmError } = await resend.emails.send({
+      from,
+      to: contact.email,
+      replyTo: profile.email,
+      ...confirmationEmail(contact),
+    })
+    if (confirmError) console.error('Confirmation email failed:', confirmError)
   }
 
   return Response.json({ ok: true })
