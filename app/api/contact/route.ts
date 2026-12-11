@@ -2,6 +2,7 @@ import { Resend } from 'resend'
 import { z } from 'zod'
 import { profile } from '@/content/profile'
 import { confirmationEmail, notificationEmail } from '@/lib/contact-emails'
+import { triageMessage } from '@/lib/contact-triage'
 import { clientIp, rateLimit } from '@/lib/rate-limit'
 
 const ContactSchema = z.object({
@@ -34,11 +35,21 @@ export async function POST(request: Request) {
   const contact = parsed.data
   const from = process.env.CONTACT_FROM_EMAIL
   const resend = new Resend(apiKey)
+  const triage = await triageMessage(contact)
   const { error } = await resend.emails.send({
     from: from || 'Portfolio <onboarding@resend.dev>',
     to,
     replyTo: contact.email,
-    ...notificationEmail(contact),
+    ...(await notificationEmail({
+      ...contact,
+      triage,
+      location: visitorLocation(request),
+      receivedAt: new Date().toLocaleString('en-GB', {
+        timeZone: 'America/Argentina/Cordoba',
+        dateStyle: 'medium',
+        timeStyle: 'short',
+      }),
+    })),
   })
 
   if (error) {
@@ -53,15 +64,30 @@ export async function POST(request: Request) {
   // confirmation needs a verified domain in CONTACT_FROM_EMAIL. Replies to it
   // go to Yamil's inbox. A failure here doesn't fail the request: the message
   // was already delivered.
-  if (from) {
+  // Messages the triage marks as spam get no confirmation.
+  if (from && triage?.category !== 'Spam') {
     const { error: confirmError } = await resend.emails.send({
       from,
       to: contact.email,
       replyTo: profile.email,
-      ...confirmationEmail(contact),
+      ...(await confirmationEmail(contact)),
     })
     if (confirmError) console.error('Confirmation email failed:', confirmError)
   }
 
   return Response.json({ ok: true })
+}
+
+/** "Córdoba, AR" from Vercel's geolocation headers, when present. */
+function visitorLocation(request: Request): string | null {
+  const country = request.headers.get('x-vercel-ip-country')
+  const city = request.headers.get('x-vercel-ip-city')
+  if (!country) return null
+  let cityName = ''
+  try {
+    cityName = city ? decodeURIComponent(city) : ''
+  } catch {
+    cityName = ''
+  }
+  return cityName ? `${cityName}, ${country}` : country
 }
