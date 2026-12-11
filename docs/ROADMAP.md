@@ -109,12 +109,12 @@ Se toman como referencia patrones probados:
 ## Pendientes del usuario (se consiguen al final, antes de publicar)
 
 - [ ] **Foto actual** (si no hay, se usa la de imgur `1XnLkCl.png`)
-- [ ] **PDF del CV actualizado** o link de descarga para el botón "Download CV" (`RESUME_URL` en Vercel; el texto del sitio ya está al día con el CV del 2026-12-11)
+- [x] **PDF del CV actualizado** o link de descarga para el botón "Download CV" (`RESUME_URL` en Vercel; el texto del sitio ya está al día con el CV del 2026-12-11)
 - [x] **Chat:** se eligió Groq gratis (`openai/gpt-oss-120b`). Límites del plan gratuito: ~8K tokens/min y 200K/día (unas 2 preguntas por minuto). Claude Haiku 5.5 queda como alternativa cargando `ANTHROPIC_API_KEY`.
 - [x] **Cargadas en Vercel** `GROQ_API_KEY`, `RESEND_API_KEY` (Sensitive) y `CONTACT_TO_EMAIL`, para production y preview.
 - [x] ~~Rotar las keys de Resend y Groq~~: Yamil decidió conservarlas.
 - [x] **Resend:** cuenta creada con yamilabraham94@gmail.com (sin dominio propio solo puede enviar a ese email)
-- [ ] **Dominio:** comprar `yamilabraham.com` y avisar, para configurarlo en Vercel con redirects 301 desde los `*.vercel.app`
+- [x] **Dominio:** `yamilabraham.com` comprado en Vercel (2026-12-11), con `www` y `yamil-abraham.vercel.app` redirigiendo (308). Falta: activar la renovación automática y retirar `portfolio-yamil-abraham.vercel.app` (el proyecto viejo, que sigue mostrando el sitio de 2023).
 - [ ] **Capturas** de RankAbove y Learniverse (alternativa: las tomamos de los sitios en vivo)
 - [ ] **Repo learniverse:** corregir el `homepage` (apunta a learniverseapp.com, que no resuelve) → https://learniverse.vercel.app
 - [ ] **GitHub:** actualizar el link del perfil al dominio nuevo
@@ -149,4 +149,4 @@ Se toman como referencia patrones probados:
 2. Cargar las API keys en Vercel, probar el chat con preguntas reales y ajustar el prompt.
 3. Sesión 5: pulido (stickers arrastrables de auriculares y teléfono en `public/images/`, microinteracciones) y capturas de RankAbove y Learniverse para sus cards.
 4. Sesión 6: Lighthouse, accesibilidad, Vercel Analytics, tests de humo con Playwright y CI.
-5. ~~Merge a `main` y publicación~~ (hecho el 2026-12-11). Falta el dominio y los redirects.
+5. ~~Merge a `main` y publicación~~ (hecho el 2026-12-11). Dominio y redirects listos el mismo día.
