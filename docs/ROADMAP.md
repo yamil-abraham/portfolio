@@ -131,6 +131,12 @@ Se toman como referencia patrones probados:
 
 ## Progreso
 
+**2026-12-11, detalles visuales (rama `redesign`):**
+- Capturas de RankAbove y Learniverse en sus tarjetas; Learniverse publicado en learniverse.yamilabraham.com.
+- Stickers arrastrables (auriculares y teléfono) junto al avatar en `components/AvatarPlayground.tsx`: al soltarlos sobre el avatar o tocarlos muestran un globito; el del teléfono lleva a #contact.
+- Las secciones aparecen al hacer scroll (`components/Reveal.tsx`) y las capturas de proyectos se agrandan levemente con hover. Todo respeta "reducir movimiento".
+- El pie de página ya no dice que el chat usa Claude (ahora usa Groq).
+
 **2026-12-11, calidad (rama `redesign`):**
 - Lighthouse: de 95/97/100/100 a 100/100/100 (velocidad, accesibilidad, buenas prácticas) en celular y escritorio. Se subió el contraste del texto gris chico, se ajustó el tamaño del avatar y el CSS va dentro del HTML (`experimental.inlineCss`).
 - Vercel Analytics y Speed Insights instalados en `app/layout.tsx`. Activados.

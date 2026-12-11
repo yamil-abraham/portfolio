@@ -36,13 +36,15 @@ function ProjectCard({ project }: { project: Project }) {
 
       <div className="mt-4 flex flex-col gap-4 sm:flex-row">
         {project.image && (
-          <Image
-            src={project.image}
-            alt=""
-            width={160}
-            height={120}
-            className="border-ink-700 h-28 w-full rounded-lg border object-cover sm:w-40"
-          />
+          <div className="border-ink-700 h-28 w-full shrink-0 overflow-hidden rounded-lg border sm:w-40">
+            <Image
+              src={project.image}
+              alt=""
+              width={160}
+              height={120}
+              className="h-full w-full object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none"
+            />
+          </div>
         )}
         <dl className="grid flex-1 gap-2 text-sm">
           <div>

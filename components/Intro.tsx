@@ -1,5 +1,5 @@
 import { profile } from '@/content/profile'
-import { Avatar } from './Avatar'
+import { AvatarPlayground } from './AvatarPlayground'
 import { SectionNav } from './SectionNav'
 import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from './icons'
 
@@ -7,7 +7,7 @@ export function Intro() {
   return (
     <header className="pt-16 lg:sticky lg:top-0 lg:flex lg:max-h-dvh lg:w-[46%] lg:flex-col lg:justify-between lg:py-20">
       <div>
-        <Avatar />
+        <AvatarPlayground />
         <h1 className="mt-4 text-4xl font-bold tracking-tight text-mist-100 sm:text-5xl">
           {profile.name}
         </h1>

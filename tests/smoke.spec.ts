@@ -71,3 +71,9 @@ test('/resume redirects to the CV', async ({ request }) => {
   expect(res.status()).toBe(307)
   expect(res.headers().location).toContain('drive.google.com')
 })
+
+test('tapping a sticker shows a speech bubble', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: /Phone sticker/ }).click()
+  await expect(page.getByRole('link', { name: 'Send me a message' })).toBeVisible()
+})
