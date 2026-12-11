@@ -8,7 +8,7 @@ import { SectionHeading } from './SectionHeading'
 import { Tags } from './Tags'
 import { ArrowUpRightIcon } from './icons'
 
-const FILTERS: ('All' | ProjectCategory)[] = ['All', 'LLM & RAG', 'IoT & Edge', 'Embedded']
+const FILTERS: ('All' | ProjectCategory)[] = ['All', 'AI & LLMs', 'IoT & Edge', 'Embedded']
 
 function ProjectCard({ project }: { project: Project }) {
   return (

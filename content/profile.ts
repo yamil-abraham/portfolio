@@ -16,7 +16,7 @@ export type Experience = {
   href?: string
 }
 
-export type ProjectCategory = 'LLM & RAG' | 'Machine Learning' | 'IoT & Edge' | 'Embedded'
+export type ProjectCategory = 'AI & LLMs' | 'Machine Learning' | 'IoT & Edge' | 'Embedded'
 
 export type Project = {
   id: string
@@ -265,7 +265,7 @@ export const projects: Project[] = [
     name: 'RankAbove.ai',
     org: 'Fulcrum Digital',
     year: '2024–now',
-    category: 'LLM & RAG',
+    category: 'AI & LLMs',
     problem:
       'Brands can’t see whether AI answer engines like ChatGPT, Perplexity or Google AI Overviews recommend them, or what to fix.',
     solution:
@@ -282,7 +282,7 @@ export const projects: Project[] = [
     name: 'EY Capital Edge Assistant',
     org: 'Globant · EY',
     year: '2024–2026',
-    category: 'LLM & RAG',
+    category: 'AI & LLMs',
     problem:
       'EY consultants spent days drafting documents and searching scattered project data across SQL and SharePoint.',
     solution:
@@ -298,7 +298,7 @@ export const projects: Project[] = [
     name: 'On-premise LLM assistant for Airbus',
     org: 'Band of Coders · Airbus',
     year: '2024–2025',
-    category: 'LLM & RAG',
+    category: 'AI & LLMs',
     problem:
       'Engineers needed AI answers from confidential manuals without any data leaving the company network.',
     solution:
@@ -314,7 +314,7 @@ export const projects: Project[] = [
     name: 'Hotel staff assistant for Hard Rock',
     org: 'Perpetual Labs',
     year: '2024',
-    category: 'LLM & RAG',
+    category: 'AI & LLMs',
     problem:
       'Hotel staff lost time looking up procedures, policies, reservations and guest information.',
     solution:
@@ -329,7 +329,7 @@ export const projects: Project[] = [
     name: 'Learniverse',
     org: 'Bachelor’s thesis · Open source',
     year: '2025',
-    category: 'LLM & RAG',
+    category: 'AI & LLMs',
     problem:
       'Math practice for kids aged 9–11 is hard to keep engaging, and teachers need to see who is struggling.',
     solution:
@@ -348,7 +348,7 @@ export const projects: Project[] = [
     name: 'Multi-cloud LLM gateway for GEIA',
     org: 'Globant',
     year: '2025',
-    category: 'LLM & RAG',
+    category: 'AI & LLMs',
     problem:
       'Globant’s enterprise AI platform needed models from several clouds behind one consistent interface.',
     solution:
@@ -363,7 +363,7 @@ export const projects: Project[] = [
     name: 'RAG chatbots for public sector & education',
     org: 'Synergise AI',
     year: '2024',
-    category: 'LLM & RAG',
+    category: 'AI & LLMs',
     problem:
       'A U.S. police agency and a U.S. university needed answers from large sets of PDF, Word and Excel documents.',
     solution:

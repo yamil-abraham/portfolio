@@ -3,14 +3,14 @@ import { Fragment } from 'react'
 // Minimal, safe Markdown subset for chat answers: paragraphs, "- " bullets,
 // **bold** and [links](url). No HTML is ever injected.
 const INLINE =
-  /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\)|#(?:experience|projects|skills|contact|about)\b)/g
+  /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\)|#(?:experience|projects|skills|contact|about|education)\b)/g
 
 function inline(text: string) {
   return text.split(INLINE).map((part, i) => {
     if (part.startsWith('**') && part.endsWith('**')) {
       const inner = part.slice(2, -2)
       // A section anchor wrapped in bold is still a link.
-      if (/^#(experience|projects|skills|contact|about)$/.test(inner))
+      if (/^#(experience|projects|skills|contact|about|education)$/.test(inner))
         return <Fragment key={i}>{inline(inner)}</Fragment>
       return (
         <strong key={i} className="font-semibold text-mist-100">
@@ -35,7 +35,7 @@ function inline(text: string) {
         </a>
       )
     }
-    if (/^#(experience|projects|skills|contact|about)$/.test(part)) {
+    if (/^#(experience|projects|skills|contact|about|education)$/.test(part)) {
       const label = part.slice(1)
       return (
         <a
@@ -51,7 +51,9 @@ function inline(text: string) {
   })
 }
 
-export function RichText({ text }: { text: string }) {
+export function RichText({ text: raw }: { text: string }) {
+  // Models sometimes wrap section anchors in brackets: "[#projects]".
+  const text = raw.replace(/\[(#(?:experience|projects|skills|contact|about|education))\]/g, '$1')
   const blocks: React.ReactNode[] = []
   let bullets: string[] = []
   const flush = () => {
