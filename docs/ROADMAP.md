@@ -110,8 +110,10 @@ Se toman como referencia patrones probados:
 
 - [ ] **Foto actual** (si no hay, se usa la de imgur `1XnLkCl.png`)
 - [ ] **PDF del CV actualizado** o link de descarga para el botón "Download CV"
-- [ ] **API key de Anthropic** para el chat (modelo sugerido: Claude Haiku). Va en las variables de entorno de Vercel, con límite de uso.
-- [ ] **Email de destino** para el formulario y una cuenta de Resend (o la configuración SMTP existente)
+- [x] **Chat:** se eligió Groq gratis (`openai/gpt-oss-120b`). Límites del plan gratuito: ~8K tokens/min y 200K/día (unas 2 preguntas por minuto). Claude Haiku 5.5 queda como alternativa cargando `ANTHROPIC_API_KEY`.
+- [ ] **Cargar en Vercel** `GROQ_API_KEY`, `RESEND_API_KEY` (Sensitive) y `CONTACT_TO_EMAIL`. El conector y la CLI de Vercel de esta Mac no tienen permiso sobre el proyecto `portfolio-3yax`; hay que cargarlas desde el dashboard.
+- [ ] **Rotar las keys de Resend y Groq** (se pegaron en el chat) una vez que todo funcione.
+- [x] **Resend:** cuenta creada con yamilabraham94@gmail.com (sin dominio propio solo puede enviar a ese email)
 - [ ] **Dominio:** comprar `yamilabraham.com` y avisar, para configurarlo en Vercel con redirects 301 desde los `*.vercel.app`
 - [ ] **Capturas** de RankAbove y Learniverse (alternativa: las tomamos de los sitios en vivo)
 - [ ] **Repo learniverse:** corregir el `homepage` (apunta a learniverseapp.com, que no resuelve) → https://learniverse.vercel.app

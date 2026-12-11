@@ -8,9 +8,13 @@ const INLINE =
 function inline(text: string) {
   return text.split(INLINE).map((part, i) => {
     if (part.startsWith('**') && part.endsWith('**')) {
+      const inner = part.slice(2, -2)
+      // A section anchor wrapped in bold is still a link.
+      if (/^#(experience|projects|skills|contact|about)$/.test(inner))
+        return <Fragment key={i}>{inline(inner)}</Fragment>
       return (
         <strong key={i} className="font-semibold text-mist-100">
-          {part.slice(2, -2)}
+          {inner}
         </strong>
       )
     }
