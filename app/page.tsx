@@ -1,8 +1,10 @@
 import { About } from '@/components/About'
 import { AskMe } from '@/components/AskMe'
+import { CommandPalette } from '@/components/CommandPalette'
 import { Contact } from '@/components/Contact'
 import { Experience } from '@/components/Experience'
 import { Intro } from '@/components/Intro'
+import { KonamiEgg } from '@/components/KonamiEgg'
 import { Projects } from '@/components/Projects'
 import { Reveal } from '@/components/Reveal'
 import { Skills } from '@/components/Skills'
@@ -13,6 +15,8 @@ export default function Home() {
   return (
     <>
       <Spotlight />
+      <CommandPalette />
+      <KonamiEgg />
       <a
         href="#main"
         className="focus:bg-gold-400 focus:text-ink-950 sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:px-4 focus:py-2"

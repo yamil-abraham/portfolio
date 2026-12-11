@@ -1,5 +1,6 @@
 import { profile } from '@/content/profile'
 import { AvatarPlayground } from './AvatarPlayground'
+import { CommandPaletteHint } from './CommandPalette'
 import { SectionNav } from './SectionNav'
 import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from './icons'
 
@@ -74,6 +75,9 @@ export function Intro() {
             <span className="sr-only">Email</span>
             <MailIcon className="size-6" />
           </a>
+        </li>
+        <li className="ml-2">
+          <CommandPaletteHint />
         </li>
       </ul>
     </header>

@@ -103,3 +103,45 @@ test('chat answers show sources, project cards and follow-ups', async ({ page })
   await expect(followups.getByRole('button', { name: 'Which LLMs has he used?' })).toBeVisible()
   await expect(followups.getByRole('button', { name: 'bbad/b but cleaned up' })).toBeVisible()
 })
+
+test('the command palette jumps to sections and asks the assistant', async ({ page }) => {
+  await page.route('/api/chat', (route) =>
+    route.fulfill({
+      contentType: 'text/plain',
+      body: 'Yes, he has used Azure.\n<<<META {"sources": [], "followups": []}>>>',
+    }),
+  )
+  await page.goto('/', { waitUntil: 'networkidle' })
+  await page.keyboard.press('Control+k')
+  const palette = page.getByRole('dialog', { name: 'Command palette' })
+  await expect(palette).toBeVisible()
+  await palette.getByRole('combobox').fill('proj')
+  await page.keyboard.press('Enter')
+  await expect(palette).toBeHidden()
+  await expect(page).toHaveURL(/#projects$/)
+
+  await page.keyboard.press('Control+k')
+  await palette.getByRole('combobox').fill('Has he used Azure?')
+  await expect(palette.getByRole('option', { name: /Ask the assistant/ })).toBeVisible()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#ask').getByText('Yes, he has used Azure.')).toBeVisible()
+})
+
+test('the Konami code unlocks the easter egg', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' })
+  for (const key of [
+    'ArrowUp',
+    'ArrowUp',
+    'ArrowDown',
+    'ArrowDown',
+    'ArrowLeft',
+    'ArrowRight',
+    'ArrowLeft',
+    'ArrowRight',
+    'b',
+    'a',
+  ]) {
+    await page.keyboard.press(key)
+  }
+  await expect(page.getByText('Achievement unlocked')).toBeVisible()
+})

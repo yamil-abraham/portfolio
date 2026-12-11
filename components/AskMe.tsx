@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { AnimatePresence, motion } from 'motion/react'
 import { parseMeta, visibleText, type ChatMeta } from '@/lib/chat-meta'
 import { AnswerExtras } from './AnswerExtras'
+import { ASK_EVENT } from './CommandPalette'
 import { RichText } from './RichText'
 import { SparkIcon } from './icons'
 
@@ -35,6 +36,14 @@ export function AskMe() {
     const el = logRef.current
     if (el) el.scrollTop = el.scrollHeight
   }, [messages])
+
+  // Questions sent from the ⌘K palette.
+  const askRef = useRef<(q: string) => void>(() => {})
+  useEffect(() => {
+    const onAsk = (e: Event) => askRef.current((e as CustomEvent<string>).detail)
+    window.addEventListener(ASK_EVENT, onAsk)
+    return () => window.removeEventListener(ASK_EVENT, onAsk)
+  }, [])
 
   async function ask(question: string) {
     const q = question.trim()
@@ -80,6 +89,10 @@ export function AskMe() {
       setBusy(false)
     }
   }
+
+  useEffect(() => {
+    askRef.current = ask
+  })
 
   const hasConversation = messages.length > 0
 

@@ -131,6 +131,13 @@ Se toman como referencia patrones probados:
 
 ## Progreso
 
+**2026-12-11, chat enriquecido, emails nuevos y ⌘K (rama `redesign`):**
+- Chat: cada respuesta cita sus fuentes (chips que llevan a la sección), muestra tarjetas de los proyectos citados y sugiere preguntas de seguimiento. El modelo agrega una línea oculta `<<<META …>>>` que se valida contra el perfil.
+- Emails con React Email (`emails/`): cabecera con avatar, modo oscuro, confirmación con "qué pasa ahora" y dos proyectos destacados; el aviso a Yamil trae categoría y resumen hechos por IA (Groq gpt-oss-20b), ubicación y hora. Los mensajes marcados como spam no reciben confirmación.
+- Paleta ⌘K con acciones y preguntas al chat; easter egg Konami con pista en la consola.
+- Cambios externos: portfolio-yamil-abraham.vercel.app redirige a yamilabraham.com; homepage del repo y link del CV (Google Doc) actualizados.
+- Pendiente de Yamil: redirección de learniverse-snowy.vercel.app, link del perfil de GitHub y LinkedIn, re-subir el PDF del CV como nueva versión en Drive.
+
 **2026-12-11, detalles visuales (rama `redesign`):**
 - Capturas de RankAbove y Learniverse en sus tarjetas; Learniverse publicado en learniverse.yamilabraham.com.
 - Stickers arrastrables (auriculares y teléfono) junto al avatar en `components/AvatarPlayground.tsx`: al soltarlos sobre el avatar o tocarlos muestran un globito; el del teléfono lleva a #contact.
