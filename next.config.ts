@@ -4,7 +4,7 @@ import type { NextConfig } from 'next'
 // without a code change.
 const RESUME_URL =
   process.env.RESUME_URL ??
-  'https://drive.google.com/file/d/1uFdlEn9lwgg0fq5ryYyCBdSMewerR6r9/view?usp=sharing'
+  'https://drive.google.com/file/d/1HLPyjYOBsWlV_XjKdPTlFdf1DdEZQnX6/view?usp=sharing'
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -18,7 +18,16 @@ const nextConfig: NextConfig = {
     },
   },
   async redirects() {
-    return [{ source: '/resume', destination: RESUME_URL, permanent: false }]
+    return [
+      { source: '/resume', destination: RESUME_URL, permanent: false },
+      // The old vercel.app address moves to the custom domain.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'yamil-abraham.vercel.app' }],
+        destination: 'https://yamilabraham.com/:path*',
+        permanent: true,
+      },
+    ]
   },
 }
 
