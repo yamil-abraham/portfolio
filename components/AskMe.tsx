@@ -3,10 +3,14 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { AnimatePresence, motion } from 'motion/react'
+import { parseMeta, visibleText, type ChatMeta } from '@/lib/chat-meta'
+import { AnswerExtras } from './AnswerExtras'
 import { RichText } from './RichText'
 import { SparkIcon } from './icons'
 
-type Message = { role: 'user' | 'assistant'; content: string }
+// `content` is what the visitor sees and what goes back to the API as history;
+// the hidden metadata line is parsed into `meta` once the reply is complete.
+type Message = { role: 'user' | 'assistant'; content: string; meta?: ChatMeta | null }
 
 const SUGGESTIONS = [
   'What does Yamil do today?',
@@ -36,13 +40,15 @@ export function AskMe() {
     const q = question.trim()
     if (!q || busy) return
     const next: Message = { role: 'user', content: q }
-    const history: Message[] = [...messages, next].slice(-MAX_HISTORY)
+    const history: Message[] = [...messages, next]
+      .slice(-MAX_HISTORY)
+      .map(({ role, content }) => ({ role, content }))
     setMessages([...history, { role: 'assistant', content: '' }])
     setInput('')
     setBusy(true)
 
-    const write = (content: string) =>
-      setMessages((prev) => [...prev.slice(0, -1), { role: 'assistant', content }])
+    const write = (content: string, meta?: ChatMeta | null) =>
+      setMessages((prev) => [...prev.slice(0, -1), { role: 'assistant', content, meta }])
 
     try {
       const res = await fetch('/api/chat', {
@@ -62,8 +68,12 @@ export function AskMe() {
         const { done, value } = await reader.read()
         if (done) break
         text += decoder.decode(value, { stream: true })
-        write(text)
+        write(visibleText(text))
       }
+      write(
+        visibleText(text) || 'Sorry, I didn’t get an answer. Please try again.',
+        parseMeta(text),
+      )
     } catch {
       write('Sorry, I couldn’t reach the assistant. Please check your connection and try again.')
     } finally {
@@ -126,7 +136,16 @@ export function AskMe() {
                 >
                   {m.role === 'assistant' ? (
                     m.content ? (
-                      <RichText text={m.content} />
+                      <>
+                        <RichText text={m.content} />
+                        {m.meta && (
+                          <AnswerExtras
+                            meta={m.meta}
+                            showFollowups={i === messages.length - 1 && !busy}
+                            onAsk={ask}
+                          />
+                        )}
+                      </>
                     ) : (
                       <TypingDots />
                     )

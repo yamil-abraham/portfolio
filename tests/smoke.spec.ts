@@ -77,3 +77,29 @@ test('tapping a sticker shows a speech bubble', async ({ page }) => {
   await page.getByRole('button', { name: /Phone sticker/ }).click()
   await expect(page.getByRole('link', { name: 'Send me a message' })).toBeVisible()
 })
+
+test('chat answers show sources, project cards and follow-ups', async ({ page }) => {
+  // A canned stream, so the test never calls the model.
+  await page.route('/api/chat', (route) =>
+    route.fulfill({
+      contentType: 'text/plain; charset=utf-8',
+      body:
+        'He led RankAbove.ai at Fulcrum Digital.\n\n' +
+        '<<<META {"sources": ["project:rankabove", "experience:fulcrum", "project:not-real"], ' +
+        '"followups": ["Which LLMs has he used?", "<b>bad</b> but cleaned up"]}>>>',
+    }),
+  )
+  await page.goto('/')
+  const ask = page.locator('#ask')
+  await ask.getByLabel('Your question').fill('What does he do?')
+  await ask.getByRole('button', { name: 'Ask' }).click()
+
+  await expect(ask.getByText('He led RankAbove.ai at Fulcrum Digital.')).toBeVisible()
+  await expect(ask.getByText('<<<META')).toHaveCount(0)
+  await expect(ask.getByRole('link', { name: 'Experience · Fulcrum Digital' })).toBeVisible()
+  await expect(ask.getByRole('link', { name: /RankAbove\.ai/ }).first()).toBeVisible()
+  await expect(ask.getByText('not-real')).toHaveCount(0)
+  const followups = ask.getByRole('list', { name: 'Follow-up questions' })
+  await expect(followups.getByRole('button', { name: 'Which LLMs has he used?' })).toBeVisible()
+  await expect(followups.getByRole('button', { name: 'bbad/b but cleaned up' })).toBeVisible()
+})

@@ -571,7 +571,10 @@ export const certifications = [
   'Azure AI Fundamentals (2021)',
 ]
 
-/** Plain-text version of everything above, used as the chat's grounding. */
+/**
+ * Plain-text version of everything above, used as the chat's grounding. The
+ * [source: …] tags are the ids the assistant cites (see lib/chat-meta.ts).
+ */
 export function profileAsText(): string {
   const lines: string[] = []
   lines.push(`# ${profile.name} — ${profile.role} (${profile.focus})`)
@@ -583,7 +586,7 @@ export function profileAsText(): string {
   lines.push('', '## Experience')
   for (const e of experience) {
     lines.push(
-      `### ${e.role} at ${e.company} (${e.start} – ${e.end})`,
+      `### ${e.role} at ${e.company} (${e.start} – ${e.end}) [source: experience:${e.id}]`,
       e.context,
       ...e.highlights.map((h) => `- ${h}`),
       `Tech: ${e.tech.join(', ')}`,
@@ -592,7 +595,7 @@ export function profileAsText(): string {
   lines.push('', '## Projects')
   for (const p of projects) {
     lines.push(
-      `### ${p.name} (${p.org}, ${p.year}, ${p.category})`,
+      `### ${p.name} (${p.org}, ${p.year}, ${p.category}) [source: project:${p.id}]`,
       `Problem: ${p.problem}`,
       `Solution: ${p.solution}`,
       `Impact: ${p.impact}`,
@@ -600,8 +603,16 @@ export function profileAsText(): string {
       ...(p.links ?? []).map((l) => `Link: ${l.label} ${l.href}`),
     )
   }
-  lines.push('', '## Skills', ...skills.map((s) => `- ${s.group}: ${s.items.join(', ')}`))
-  lines.push('', '## Education', ...education.map((e) => `- ${e.degree}, ${e.school} (${e.years})`))
-  lines.push('', '## Certifications', ...certifications.map((c) => `- ${c}`))
+  lines.push(
+    '',
+    '## Skills [source: skills]',
+    ...skills.map((s) => `- ${s.group}: ${s.items.join(', ')}`),
+  )
+  lines.push(
+    '',
+    '## Education [source: education]',
+    ...education.map((e) => `- ${e.degree}, ${e.school} (${e.years})`),
+  )
+  lines.push('', '## Certifications [source: education]', ...certifications.map((c) => `- ${c}`))
   return lines.join('\n')
 }
