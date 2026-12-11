@@ -115,8 +115,8 @@ Se toman como referencia patrones probados:
 - [x] ~~Rotar las keys de Resend y Groq~~: Yamil decidió conservarlas.
 - [x] **Resend:** cuenta creada con yamilabraham94@gmail.com (sin dominio propio solo puede enviar a ese email)
 - [x] **Dominio:** `yamilabraham.com` comprado en Vercel (2026-12-11), con `www` y `yamil-abraham.vercel.app` redirigiendo (308). Falta: activar la renovación automática y retirar `portfolio-yamil-abraham.vercel.app` (el proyecto viejo, que sigue mostrando el sitio de 2023).
-- [ ] **Capturas** de RankAbove y Learniverse (alternativa: las tomamos de los sitios en vivo)
-- [ ] **Learniverse:** `learniverse.vercel.app` es de otra persona (se quitó el link del portfolio el 2026-12-11). El demo real usa `learniverseapp.com`, que venció el 2026-10-14 (redemption period). Decidir: recuperar el dominio o asignar otro (p. ej. `learniverse.yamilabraham.com`) y volver a poner el link "Live demo".
+- [x] **Capturas** de RankAbove y Learniverse, tomadas de los sitios en vivo (sin las cifras de ejemplo de la portada de Learniverse)
+- [x] **Learniverse:** publicado en https://learniverse.yamilabraham.com (2026-12-11). Se actualizaron `NEXTAUTH_URL`, `NEXT_PUBLIC_APP_URL` y el homepage del repo. `learniverse.vercel.app` es de otra persona. `learniverseapp.com` venció el 2026-10-14; `learniverse-snowy.vercel.app` todavía redirige ahí (cambiarlo en el dashboard o quitarlo).
 - [ ] **GitHub:** actualizar el link del perfil al dominio nuevo
 
 ## Sitios de referencia (verificados el 2026-12-10)

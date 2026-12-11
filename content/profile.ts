@@ -304,6 +304,7 @@ export const projects: Project[] = [
       'Live in production as a closed beta with client companies; I led architecture, engineering and delivery.',
     metric: 'Live product',
     tech: ['Next.js', 'FastAPI', 'Supabase', 'Modal', 'Stripe', 'LLMs'],
+    image: '/images/projects/rankabove.jpg',
     links: [{ label: 'rankabove.ai', href: 'https://www.rankabove.ai' }],
     featured: true,
   },
@@ -364,10 +365,14 @@ export const projects: Project[] = [
       'Math practice for kids aged 9–11 is hard to keep engaging, and teachers need to see who is struggling.',
     solution:
       'A gamified learning platform with 3D avatars, adaptive difficulty and GPT-powered feedback and hints, plus a teacher analytics dashboard.',
-    impact: 'Delivered as my AI & Robotics degree project and released as open source.',
+    impact: 'Delivered as my AI & Robotics degree project, live and open source.',
     metric: 'Open source',
     tech: ['Next.js', 'TypeScript', 'React Three Fiber', 'OpenAI', 'Postgres', 'Tailwind'],
-    links: [{ label: 'GitHub', href: 'https://github.com/yamil-abraham/learniverse' }],
+    image: '/images/projects/learniverse.jpg',
+    links: [
+      { label: 'Live demo', href: 'https://learniverse.yamilabraham.com' },
+      { label: 'GitHub', href: 'https://github.com/yamil-abraham/learniverse' },
+    ],
     featured: true,
   },
   {
@@ -442,7 +447,7 @@ export const projects: Project[] = [
       'LoRaWAN and BLE tracking systems feeding location and status data into Webee’s AI platform.',
     impact: 'Improved customer uptime through real-time location and status data.',
     tech: ['LoRaWAN', 'BLE', 'MQTT', 'Node.js', 'MongoDB'],
-    image: '/images/projects/asset-tracking.png',
+    image: '/images/projects/asset-tracking.jpg',
   },
   {
     id: 'volt-vmt1',
