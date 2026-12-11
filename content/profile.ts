@@ -102,9 +102,9 @@ export const experience: Experience[] = [
     context:
       'RankAbove.ai: a SaaS that audits websites for SEO, AEO and GEO and measures how often AI answer engines (ChatGPT, Perplexity, Claude, Gemini, Google AI Overviews) mention a brand.',
     summary:
-      'Leading RankAbove.ai from first commit to a beta tested with client companies, as engineer and project manager.',
+      'Leading RankAbove.ai from first commit to production, live as a closed beta with client companies, as engineer and project manager.',
     highlights: [
-      'Led the product from development to a beta tested with client companies, planning the backlog and sprints in Jira, defining the architecture and coordinating the engineering team.',
+      'Led the product from development to production, now live as a closed beta with client companies, planning the backlog and sprints in Jira, defining the architecture and coordinating the engineering team.',
       'Designed the platform: a Next.js and React front end on Vercel, Supabase (Postgres and Auth) and a Python FastAPI analysis backend on Modal, with separate dev, staging and production environments.',
       'Built analyzers that turn each page’s SEO, AEO and GEO scores into prioritized suggestions and exportable PDF reports, plus per-engine brand mention rates in the Observatory dashboard.',
       'Integrated Google Search Console, Google Ads and Meta conversion tracking, and in-app feedback that creates Jira tickets.',
@@ -301,7 +301,7 @@ export const projects: Project[] = [
     solution:
       'A SaaS that audits pages for SEO, AEO and GEO, turns the scores into prioritized fixes and tracks brand mentions per AI engine.',
     impact:
-      'Taken from first commit to a beta tested with client companies; I led architecture, engineering and delivery.',
+      'Live in production as a closed beta with client companies; I led architecture, engineering and delivery.',
     metric: 'Live product',
     tech: ['Next.js', 'FastAPI', 'Supabase', 'Modal', 'Stripe', 'LLMs'],
     links: [{ label: 'rankabove.ai', href: 'https://www.rankabove.ai' }],
