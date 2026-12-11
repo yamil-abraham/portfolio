@@ -49,7 +49,7 @@ export const profile = {
   },
   about: [
     'I started as an electronic engineer, writing firmware for electric vehicles and industrial IoT devices. Over 7 years that path took me from sensors and microcontrollers to computer vision at the edge, and for the last 3 years to products built on large language models.',
-    'Today I work as an AI Engineer at Fulcrum Digital, where I lead RankAbove.ai, an AI-powered SEO, AEO and GEO platform. Before that I spent two years at Globant building enterprise AI for EY and for GEIA, Globant’s own generative AI platform, and shipped RAG assistants for startups and companies such as Airbus and Hard Rock Hotels.',
+    'Today I work as an AI Engineer at Fulcrum Digital, where I lead RankAbove.ai, an AI-powered SEO, AEO and GEO platform, and since May 2026 I also lead an industrial IoT platform at Exomindset that streams data from CNC machines into Microsoft Fabric. Before that I spent two years at Globant building enterprise AI for EY and for GEIA, Globant’s own generative AI platform, and shipped RAG assistants for startups and companies such as Airbus and Hard Rock Hotels.',
     'I like owning a product end to end: architecture, the retrieval and agent logic, the API, the deployment and the conversation with the people who use it. Outside work I keep learning, recently finishing a Bachelor’s in Artificial Intelligence and Robotics.',
   ],
   stats: [
@@ -63,6 +63,36 @@ export const profile = {
 }
 
 export const experience: Experience[] = [
+  {
+    id: 'exomindset',
+    company: 'Exomindset',
+    role: 'IoT Engineer',
+    start: 'May 2026',
+    end: 'Present',
+    context:
+      'Industrial IoT and OEE monitoring platform for Pertrak, a CNC machining manufacturer.',
+    summary:
+      'Leading the delivery of an OEE platform that streams data from 17 CNC machining centers into Microsoft Fabric.',
+    highlights: [
+      'Lead the technical delivery of an OEE monitoring platform that connects the client’s CNC machines to Microsoft Fabric, with 17 DMG MORI machining centers in production and a roadmap to 32+ machines with FANUC, Siemens S7 and Okuma controls.',
+      'Designed and built the production data pipeline (MTConnect, KEPServerEX DataLogger with Store & Forward, SQL Server, On-premises Data Gateway, Microsoft Fabric), sized for 500K–650K rows per day.',
+      'Built the Phase 1 proof of concept, a Python logger that captured 95,000+ machine records 24/7 across 138 tags per machine and met all POC objectives.',
+      'Automated Kepware setup with a Python tool on its Configuration API, deploying 1,187 data-logging items across 15 machines in one run with zero errors.',
+      'Brought machines without vendor MTConnect licenses online with a self-hosted MTConnect agent (cppagent), and led licensing analysis, budgets and architecture decisions with the client, the MES vendor (Totvs) and the BI team.',
+    ],
+    tech: [
+      'Python',
+      'MTConnect',
+      'KEPServerEX',
+      'OPC UA',
+      'SQL Server',
+      'T-SQL',
+      'Microsoft Fabric',
+      'On-premises Data Gateway',
+      'Windows Server',
+      'PowerShell',
+    ],
+  },
   {
     id: 'fulcrum',
     company: 'Fulcrum Digital',
@@ -344,6 +374,22 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: 'pertrak-oee',
+    name: 'CNC machine monitoring (OEE) for Pertrak',
+    org: 'Exomindset · Pertrak',
+    year: '2026–now',
+    category: 'IoT & Edge',
+    problem:
+      'A CNC machining manufacturer had no live view of how its machines were performing, and its fleet mixed controllers from several vendors.',
+    solution:
+      'A pipeline from the machines to Microsoft Fabric through MTConnect, KEPServerEX with Store & Forward, SQL Server and the On-premises Data Gateway, with Kepware setup automated in Python.',
+    impact:
+      '17 machining centers in production, sized for 500K–650K rows per day, with a roadmap to 32+ machines; 1,187 data-logging items deployed in one run with zero errors.',
+    metric: '17 machines live',
+    tech: ['Python', 'MTConnect', 'KEPServerEX', 'SQL Server', 'Microsoft Fabric'],
+    featured: true,
+  },
+  {
     id: 'geia-litellm',
     name: 'Multi-cloud LLM gateway for GEIA',
     org: 'Globant',
@@ -487,7 +533,18 @@ export const skills: { group: string; items: string[] }[] = [
   { group: 'Databases', items: ['PostgreSQL', 'MongoDB', 'Redis', 'SQL Server'] },
   {
     group: 'IoT & Embedded',
-    items: ['MQTT', 'Kafka', 'LoRaWAN', 'BLE', 'OPC', 'Modbus', 'NVIDIA Jetson', 'CAN bus'],
+    items: [
+      'MTConnect',
+      'KEPServerEX',
+      'OPC UA',
+      'MQTT',
+      'Kafka',
+      'LoRaWAN',
+      'BLE',
+      'Modbus',
+      'NVIDIA Jetson',
+      'CAN bus',
+    ],
   },
 ]
 

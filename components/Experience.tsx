@@ -8,7 +8,7 @@ import { Tags } from './Tags'
 import { ArrowUpRightIcon, ChevronIcon } from './icons'
 
 export function Experience() {
-  const [open, setOpen] = useState<string | null>(experience[0].id)
+  const [open, setOpen] = useState<string | null>('fulcrum')
 
   return (
     <section
