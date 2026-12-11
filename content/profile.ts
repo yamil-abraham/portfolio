@@ -49,7 +49,7 @@ export const profile = {
   },
   about: [
     'I started as an electronic engineer, writing firmware for electric vehicles and industrial IoT devices. Over 7 years that path took me from sensors and microcontrollers to computer vision at the edge, and for the last 3 years to products built on large language models.',
-    'Today I work as an AI Engineer at Fulcrum Digital, where I lead RankAbove.ai, an AI-powered SEO, AEO and GEO platform, and since May 2026 I also lead an industrial IoT platform at Exomindset that streams data from CNC machines into Microsoft Fabric. Before that I spent two years at Globant building enterprise AI for EY and for GEIA, Globant’s own generative AI platform, and shipped RAG assistants for startups and companies such as Airbus and Hard Rock Hotels.',
+    'Today I work as an AI Engineer at Fulcrum Digital, where I lead RankAbove.ai, an AI-powered SEO, AEO and GEO platform, and since May 2026 I also lead an industrial IoT platform at Exomindset that streams data from CNC machines into Microsoft Fabric. From 2024 to 2026 I was also at Globant, building enterprise AI for EY and for GEIA, Globant’s own generative AI platform, and along the way I shipped RAG assistants for startups and companies such as Airbus and Hard Rock Hotels.',
     'I like owning a product end to end: architecture, the retrieval and agent logic, the API, the deployment and the conversation with the people who use it. Outside work I keep learning, recently finishing a Bachelor’s in Artificial Intelligence and Robotics.',
   ],
   stats: [
