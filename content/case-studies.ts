@@ -294,7 +294,7 @@ export const caseStudies: Record<string, CaseStudy> = {
   'ey-capital-edge': {
     headline: 'Generative AI inside an M&A transaction platform',
     intro:
-      'EY Capital Edge is EY’s platform for running mergers, acquisitions and divestitures: workplans, PMO, operating models, transition services agreements (TSAs) and value capture in one place. On a Globant team of about 20 people, I built generative AI features for the consultants who use it: an assistant that answers questions about each project, and generators that draft the documents a deal needs.',
+      'EY Capital Edge is EY’s AI-powered platform for running mergers, acquisitions, carve-outs and transformations: workplans, PMO, operating models, transition services agreements (TSAs) and value capture in one place, on top of a library of EY-Parthenon practices. On a Globant team of about 20 people, I built generative AI features for the consultants who use it: an assistant that answers questions about each project, and generators that draft the documents a deal needs.',
     facts: [
       { label: 'Role', value: 'Data Scientist, generative AI' },
       { label: 'Team', value: '~20 people at Globant' },

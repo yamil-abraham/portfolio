@@ -49,7 +49,7 @@ export const profile = {
   },
   about: [
     'I started as an electronic engineer, writing firmware for electric vehicles and industrial IoT devices. Over 7 years that path took me from sensors and microcontrollers to computer vision at the edge, and for the last 3 years to products built on large language models.',
-    'Today I work as an AI Engineer at Fulcrum Digital, where I lead RankAbove.ai, an AI-powered SEO, AEO and GEO platform, and since May 2026 I also lead an industrial IoT platform at Exomindset that streams data from CNC machines into Microsoft Fabric. From 2024 to 2026 I was also at Globant, building enterprise AI for EY and for GEIA, Globant’s own generative AI platform, and along the way I shipped RAG assistants for startups and companies such as Airbus and Hard Rock Hotels.',
+    'Today I work as an AI Engineer at Fulcrum Digital, where I lead RankAbove.ai, an AI-powered SEO, AEO and GEO platform, and since May 2026 I also lead an industrial IoT platform at Exomindset that streams data from CNC machines into Microsoft Fabric. From 2024 to 2026 I was also at Globant, building enterprise AI for EY and for Globant Enterprise AI (GEAI), Globant’s own generative AI platform, and along the way I shipped RAG assistants for startups and companies such as Airbus and Hard Rock Hotels.',
     'I like owning a product end to end: architecture, the retrieval and agent logic, the API, the deployment and the conversation with the people who use it. Outside work I keep learning, recently finishing a Bachelor’s in Artificial Intelligence and Robotics.',
   ],
   stats: [
@@ -133,16 +133,16 @@ export const experience: Experience[] = [
     start: 'Jul 2024',
     end: 'Jul 2026',
     context:
-      'Ernst & Young account (AI tools for EY consulting teams) and GEIA, Globant’s enterprise generative AI platform.',
+      'Ernst & Young account (AI tools for EY consulting teams) and Globant Enterprise AI (GEAI), Globant’s enterprise generative AI platform, now part of Glob.AI OS.',
     summary:
-      'Built enterprise LLM assistants and multi-agent generators for EY, and multi-cloud model access for GEIA.',
+      'Built enterprise LLM assistants and multi-agent generators for EY, and multi-cloud model access for GEAI.',
     highlights: [
       'Designed the Capital Edge Assistant, an enterprise LLM chatbot that answers project-specific questions from multiple sources, orchestrating Azure OpenAI, LlamaIndex agents and an Azure Functions orchestrator.',
       'Built 5 AI content generators with Autogen multi-agent workflows and LlamaIndex Workflows, cutting document drafting time for consultants from days to hours.',
       'Prototyped a RAG data layer with 4M+ project-document embeddings in Azure AI Search, live SQL and SharePoint connectors, and role-level security through Azure Key Vault.',
       'Modernized the Value Capture, PMO and Operating Model apps with FastAPI microservices on AKS exposing real-time financial KPIs.',
       'Improved the TSA Generator and Workplan Generator, producing more complete first-draft agreements and dependency-aware project schedules.',
-      'GEIA: integrated LLMs from Google Vertex AI, Azure AI Foundry and AWS Bedrock, drove the adoption of LiteLLM as a unified model gateway, and benchmarked models for production selection.',
+      'GEAI: integrated LLMs from Google Vertex AI, Azure AI Foundry and AWS Bedrock, drove the adoption of LiteLLM as a unified model gateway, and benchmarked models for production selection.',
     ],
     tech: [
       'Python',
@@ -391,13 +391,13 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    id: 'geia-litellm',
-    name: 'Multi-cloud LLM gateway for GEIA',
+    id: 'geai-litellm',
+    name: 'Multi-cloud LLM gateway for Globant Enterprise AI',
     org: 'Globant',
     year: '2025',
     category: 'AI & LLMs',
     problem:
-      'Globant’s enterprise AI platform needed models from several clouds behind one consistent interface.',
+      'Globant Enterprise AI (GEAI), a model-agnostic platform for building AI assistants and agents, needed models from several clouds behind one consistent interface.',
     solution:
       'Integrated Vertex AI, Azure AI Foundry and AWS Bedrock models and drove LiteLLM adoption as the unified gateway, with model benchmarks.',
     impact:
