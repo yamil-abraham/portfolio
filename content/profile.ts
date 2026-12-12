@@ -69,16 +69,15 @@ export const experience: Experience[] = [
     role: 'IoT Engineer',
     start: 'May 2026',
     end: 'Present',
-    context:
-      'Industrial IoT and OEE monitoring platform for Pertrak, a CNC machining manufacturer.',
+    context: 'Industrial IoT and OEE monitoring platform for a CNC machining manufacturer.',
     summary:
       'Leading the delivery of an OEE platform that streams data from 17 CNC machining centers into Microsoft Fabric.',
     highlights: [
-      'Lead the technical delivery of an OEE monitoring platform that connects the client’s CNC machines to Microsoft Fabric, with 17 DMG MORI machining centers in production and a roadmap to 32+ machines with FANUC, Siemens S7 and Okuma controls.',
+      'Lead the technical delivery of an OEE monitoring platform that connects the client’s CNC machines to Microsoft Fabric, with 17 machining centers integrated and a roadmap to 32+ machines with FANUC, Siemens S7 and Okuma controls.',
       'Designed and built the production data pipeline (MTConnect, KEPServerEX DataLogger with Store & Forward, SQL Server, On-premises Data Gateway, Microsoft Fabric), sized for 500K–650K rows per day.',
       'Built the Phase 1 proof of concept, a Python logger that captured 95,000+ machine records 24/7 across 138 tags per machine and met all POC objectives.',
       'Automated Kepware setup with a Python tool on its Configuration API, deploying 1,187 data-logging items across 15 machines in one run with zero errors.',
-      'Brought machines without vendor MTConnect licenses online with a self-hosted MTConnect agent (cppagent), and led licensing analysis, budgets and architecture decisions with the client, the MES vendor (Totvs) and the BI team.',
+      'Brought machines without vendor MTConnect licenses online with a self-hosted MTConnect agent (cppagent), and led licensing analysis, budgets and architecture decisions with the client, the MES vendor and the BI team.',
     ],
     tech: [
       'Python',
@@ -376,9 +375,9 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    id: 'pertrak-oee',
-    name: 'CNC machine monitoring (OEE) for Pertrak',
-    org: 'Exomindset · Pertrak',
+    id: 'cnc-oee',
+    name: 'CNC machine monitoring (OEE)',
+    org: 'Exomindset',
     year: '2026–now',
     category: 'IoT & Edge',
     problem:
@@ -386,8 +385,8 @@ export const projects: Project[] = [
     solution:
       'A pipeline from the machines to Microsoft Fabric through MTConnect, KEPServerEX with Store & Forward, SQL Server and the On-premises Data Gateway, with Kepware setup automated in Python.',
     impact:
-      '17 machining centers in production, sized for 500K–650K rows per day, with a roadmap to 32+ machines; 1,187 data-logging items deployed in one run with zero errors.',
-    metric: '17 machines live',
+      '17 machining centers integrated, sized for 500K–650K rows per day, with a roadmap to 32+ machines; 1,187 data-logging items deployed in one run with zero errors.',
+    metric: '17 machines integrated',
     tech: ['Python', 'MTConnect', 'KEPServerEX', 'SQL Server', 'Microsoft Fabric'],
     featured: true,
   },

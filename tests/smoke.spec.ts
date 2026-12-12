@@ -41,7 +41,7 @@ test('project filters show the matching projects', async ({ page }) => {
   await expect(projects.getByRole('heading', { name: 'RankAbove.ai' })).toBeVisible()
 
   await projects.getByRole('button', { name: 'IoT & Edge' }).click()
-  await expect(projects.getByRole('heading', { name: /Pertrak/ })).toBeVisible()
+  await expect(projects.getByRole('heading', { name: /CNC machine monitoring/ })).toBeVisible()
   await expect(projects.getByRole('heading', { name: 'RankAbove.ai' })).toHaveCount(0)
 })
 

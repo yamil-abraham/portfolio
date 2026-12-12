@@ -155,42 +155,42 @@ export const caseStudies: Record<string, CaseStudy> = {
     learned:
       'The hard part of an AI product isn’t the model call. It’s making the output trustworthy: scores that don’t drift, fallbacks when a provider fails, and a way to check every recommendation against what actually happens. And once a product is in clients’ hands, the safe way to change its foundations is in small steps, each one behind a flag and verified before the next.',
   },
-  'pertrak-oee': {
+  'cnc-oee': {
     headline: 'Turning a mixed CNC fleet into live OEE data',
     intro:
-      'A CNC machining manufacturer wanted to know, minute by minute, how its machines were really performing. I lead the technical delivery of the platform that connects its machining centers to Microsoft Fabric, from a Python proof of concept to a production pipeline that grows one controller family at a time.',
+      'A CNC machining manufacturer wanted to measure, automatically and in real time, how its machines were performing. I lead the technical delivery of the platform that connects its machining centers to Microsoft Fabric, from a Python proof of concept to a production pipeline that grows one controller family at a time. All of it delivered remotely.',
     facts: [
       { label: 'Role', value: 'Technical lead, IoT' },
       { label: 'Client', value: 'CNC machining manufacturer' },
-      { label: 'Status', value: '17 machines in production' },
+      { label: 'Status', value: '17 machines integrated, more in rollout' },
       { label: 'Stack', value: 'MTConnect · KEPServerEX · SQL Server · Fabric' },
     ],
     problem: [
-      'OEE (availability × performance × quality) is how a plant knows whether its machines make money or sit idle. The client had no live view of it: the numbers came from manual notes, days late.',
-      'The fleet made it harder. DMG MORI, FANUC, Okuma and Siemens controls each speak a different protocol, some machines lacked the vendor licenses to share data, and the plant network was still being wired machine by machine.',
+      'OEE (availability × performance × quality) is how a plant knows whether its machines produce or sit idle. The client wanted it calculated automatically, live, with a history to base decisions on and a foundation for its MES, ERP and, later, predictive maintenance.',
+      'The fleet made it harder. Controls from four vendors speak different protocols, some machines lacked the vendor licenses to share data, the MES had no place to receive machine data, and the plant network was still being wired machine by machine.',
     ],
     approach: [
       {
         title: 'Prove',
-        body: 'A Python logger ran 24/7 against the first machines and captured 95,000+ records across 138 signals per machine, showing which data each control really exposes.',
+        body: 'A dependency-free Python logger and live HTML monitors ran 24/7 against the first machines, captured 95,000+ records and produced the first availability figures, showing which of the 138 signals per machine really matter.',
       },
       {
         title: 'Build',
-        body: 'The production pipeline uses industrial tools the client can support: KEPServerEX collects every protocol, SQL Server keeps the history on-site and a gateway publishes it to Microsoft Fabric.',
+        body: 'The production pipeline uses vendor-supported tools: KEPServerEX collects every protocol, SQL Server keeps the history on-site and a gateway publishes it to Microsoft Fabric. Both ran in parallel before the proof of concept was retired.',
       },
       {
         title: 'Scale',
-        body: 'Configuration is code: a Python tool on the Kepware API deploys the logging setup for each new machine, and every controller family has its own connection plan.',
+        body: 'Configuration is code: a Python tool on the Kepware API deploys the logging setup for new machines, always tested on one machine before the rest, and every controller family has its own connection plan.',
       },
     ],
     architecture: {
       caption:
-        'Data is captured and stored on-premises first, so an internet outage never loses a reading. The cloud receives incremental loads.',
+        'Data is captured and stored on-premises first, so a cloud or internet outage doesn’t interrupt logging. Fabric receives incremental loads.',
       tiers: [
         {
           label: 'Shop floor',
           nodes: [
-            { name: 'DMG MORI', detail: 'MTConnect from the control' },
+            { name: 'Machining centers', detail: 'MTConnect from the control' },
             { name: 'FANUC · Okuma', detail: 'Next: FOCAS driver, custom MTConnect adapter' },
             { name: 'Siemens PLCs', detail: 'Next: S7 over Ethernet' },
           ],
@@ -198,9 +198,12 @@ export const caseStudies: Record<string, CaseStudy> = {
         {
           label: 'Edge server · on-premises',
           nodes: [
-            { name: 'MTConnect agent', detail: 'Self-hosted, for machines without a vendor agent' },
+            {
+              name: 'MTConnect agent',
+              detail: 'Self-hosted, for machines without a vendor license',
+            },
             { name: 'KEPServerEX', detail: 'One hub for every protocol' },
-            { name: 'DataLogger', detail: 'Logs on change, Store & Forward' },
+            { name: 'DataLogger', detail: 'Logs on change, Store & Forward buffer' },
           ],
         },
         {
@@ -221,7 +224,10 @@ export const caseStudies: Record<string, CaseStudy> = {
         {
           label: 'Cloud analytics',
           nodes: [
-            { name: 'Microsoft Fabric', detail: 'Incremental loads, OEE model and dashboards' },
+            {
+              name: 'Microsoft Fabric',
+              detail: 'Incremental loads; OEE model and dashboards by the BI team',
+            },
           ],
         },
       ],
@@ -229,7 +235,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     pipeline: {
       title: 'From spindle to dashboard',
       caption:
-        'Each reading follows the same path, whatever the machine brand. Only changes are logged, which keeps the estimate under 100 MB a day even at 33 machines.',
+        'Each reading follows the same path, whatever the machine brand. Logging only changes keeps the design estimate under 100 MB a day even with 33 machines.',
       steps: [
         { name: 'Signal', detail: 'The control publishes state, mode, part count, spindle speed' },
         { name: 'Collect', detail: 'KEPServerEX reads every machine once a second' },
@@ -238,52 +244,52 @@ export const caseStudies: Record<string, CaseStudy> = {
         { name: 'Store', detail: 'SQL Server keeps 60 days online, then archives' },
         { name: 'Publish', detail: 'The gateway exposes a read-only connection' },
         { name: 'Load', detail: 'Fabric pulls new rows by timestamp' },
-        { name: 'Measure', detail: 'Availability and performance per machine' },
+        { name: 'Measure', detail: 'The BI team turns it into OEE per machine' },
       ],
     },
     decisions: [
       {
-        title: 'Capture on-premises first',
-        body: 'The history lives next to the machines and the cloud gets incremental loads. If the internet drops, nothing is lost. A direct-to-cloud IoT route was evaluated and set aside for this reason.',
+        title: 'One vendor-supported hub, not glue code',
+        body: 'KEPServerEX covers every protocol in the fleet under one license. A full SCADA platform cost far more up front, and an open-source stack had no native FANUC driver and meant hundreds of hours of custom work with no vendor support.',
       },
       {
         title: 'Reuse what the client already runs',
-        body: 'Data reaches Fabric through the same gateway the ERP already uses, the history database sits on the edge server instead of loading the ERP’s production database, and the logger is part of a license the client already had. No new licenses.',
+        body: 'A cloud IoT architecture was designed, then replaced by a simpler route: a local SQL Server published through the same gateway the ERP already uses. No new licenses, no extra infrastructure on the server, and a pattern already proven in the plant.',
       },
       {
         title: 'Configuration as code',
-        body: 'Hundreds of signals times dozens of machines is too much to click through. A Python tool on the Kepware Configuration API deployed 1,187 logging items in one run with zero errors, and it does the same for every new machine.',
+        body: 'Hundreds of signals times dozens of machines is too much to click through. A Python tool on the Kepware Configuration API deployed 1,187 logging items in one run with zero errors, after a test on a single machine.',
       },
       {
-        title: 'One hub for a mixed fleet',
-        body: 'MTConnect where the control has it, a self-hosted agent where the vendor license is missing, native drivers for FANUC and Siemens, and a custom adapter for Okuma. Everything lands in the same naming scheme, so the BI team builds one OEE model.',
+        title: 'Debug from evidence',
+        body: 'Twice the team blamed the wrong component, once a machine family and once the gateway. Both times I found the real cause in the event logs and SQL queries, fixed it and left the buffer sized so it wouldn’t happen again.',
       },
     ],
     role: {
       led: [
-        'Lead the technical delivery and the architecture decisions with the client, the MES vendor and the BI team.',
-        'Ran the licensing analysis and the budgets for each phase.',
-        'Plan the roadmap to 32+ machines, family by family, as the plant network grows.',
+        'Lead the technical delivery and the end-to-end architecture, from the controls to Fabric.',
+        'Ran the licensing analysis, budgets and presentations, and coordinated five parties remotely: the client, the MES vendor, the BI team, the network contractor and our team.',
+        'Plan the rollout to 32+ machines, family by family, as the plant network grows.',
       ],
       built: [
-        'The Python proof of concept that logged machine data 24/7.',
-        'The on-site history database and the KEPServerEX logging setup.',
+        'The Python proof of concept and its live HTML monitors.',
+        'The on-site SQL Server history and the KEPServerEX logging setup.',
         'The Python tool that automates Kepware configuration.',
         'The self-hosted MTConnect agent for machines without vendor licenses.',
-        'A catalog of the 138 signals per machine, mapped to the OEE factors with the client.',
+        'A catalog of the 138 signals per machine, mapped to the OEE factors and approved by the client.',
         'The operations plan: retention, backups and data-freshness monitoring.',
       ],
     },
     results: [
-      { value: '17', label: 'machining centers in production' },
+      { value: '17', label: 'machining centers integrated' },
       { value: '138', label: 'signals cataloged per machine' },
       { value: '1,187', label: 'logging items deployed in one run, zero errors' },
       { value: '95,000+', label: 'records captured by the proof of concept' },
-      { value: '500K+', label: 'rows a day the pipeline is sized for' },
+      { value: '5', label: 'parties coordinated, fully remote' },
       { value: '32+', label: 'machines on the roadmap' },
     ],
     learned:
-      'In industrial IoT the hard part isn’t the cloud, it’s the last meter: every controller brand speaks differently, licenses decide what’s possible, and a machine reporting ACTIVE isn’t always cutting metal. Writing down what each signal really means, together with the people on the floor, mattered as much as the pipeline. It also showed the limit honestly: a part counter can’t tell good parts from scrap, so the quality factor needs data from the MES.',
+      'In industrial IoT the hard part isn’t the cloud, it’s the last meter: every controller brand speaks differently, licenses decide what’s possible, and a machine reporting ACTIVE isn’t always cutting metal. A disconnected machine doesn’t send bad data, it sends nothing, and the OEE logic has to read that silence correctly. And a part counter can’t tell good parts from scrap, so the quality factor needs data from outside the machine.',
   },
 }
 
