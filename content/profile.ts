@@ -171,11 +171,11 @@ export const experience: Experience[] = [
     summary:
       'Shipped a fully on-premise LLM assistant for Airbus engineers, with no data leaving the network.',
     highlights: [
-      'Built an assistant that lets engineers query technical documentation and manuals without internet access, running entirely on-premise on an NVIDIA RTX A6000 GPU.',
+      'Built an assistant that lets engineers query technical documentation and manuals without internet access, running entirely on-premise on an NVIDIA RTX 6000 GPU.',
       'Deployed Llama models with Ollama and set up AnythingLLM to answer from internal documents, all in Docker containers.',
       'Kept all data and inference inside the company’s isolated network.',
     ],
-    tech: ['Llama', 'Ollama', 'AnythingLLM', 'Docker', 'RAG', 'NVIDIA RTX A6000'],
+    tech: ['Llama', 'Ollama', 'AnythingLLM', 'Docker', 'RAG', 'NVIDIA RTX 6000'],
   },
   {
     id: 'synergise',
@@ -332,7 +332,7 @@ export const projects: Project[] = [
     problem:
       'Engineers needed AI answers from confidential manuals without any data leaving the company network.',
     solution:
-      'Llama models served with Ollama and AnythingLLM on a local NVIDIA RTX A6000, fully containerized and offline.',
+      'Llama models served with Ollama and AnythingLLM on a local NVIDIA RTX 6000, fully containerized and offline.',
     impact:
       'Engineers query technical documentation with zero data or inference leaving Airbus infrastructure.',
     metric: '100% offline',

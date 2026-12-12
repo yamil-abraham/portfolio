@@ -414,6 +414,126 @@ export const caseStudies: Record<string, CaseStudy> = {
     learned:
       'In enterprise AI the model is the easiest part to swap. What makes a feature usable is everything around it: permissions that follow the user, data that stays current, and output shaped like the documents people already work with.',
   },
+  'airbus-onprem': {
+    headline: 'A private AI assistant that never leaves the building',
+    intro:
+      'Airbus engineers needed answers from manuals, standards and internal documents that can’t be sent to a cloud AI service. In a team of four at Band of Coders, we built an assistant that runs entirely on one local GPU machine, packaged so it can be installed without an internet connection.',
+    facts: [
+      { label: 'Role', value: 'AI engineer' },
+      { label: 'Team', value: '4 people at Band of Coders' },
+      { label: 'Timeline', value: 'Nov 2024 – Jan 2025' },
+      { label: 'Hardware', value: 'One NVIDIA RTX 6000' },
+    ],
+    problem: [
+      'Engineering teams work with large volumes of technical manuals, standards and internal documents. Finding the right paragraph takes time, and a chat assistant would help, but sending those documents to a public AI service is not an option.',
+      'So everything had to run inside the company: the model, the search index and the interface, on hardware the client controls, installed by its own IT team on a network with no internet access.',
+    ],
+    approach: [
+      {
+        title: 'Contain',
+        body: 'The language model, the embedding model, the vector database and the chat interface all run on one machine with a single GPU. No request leaves the network.',
+      },
+      {
+        title: 'Package',
+        body: 'Container images and model files are prepared on a connected machine, carried in and loaded offline, with step-by-step guides so the client’s IT can install and update it.',
+      },
+      {
+        title: 'Expire',
+        body: 'Uploaded documents get a retention period, and a background service deletes them when it ends, so sensitive files don’t stay in the index forever.',
+      },
+    ],
+    architecture: {
+      caption:
+        'Everything runs in Docker on one machine. Answers cite the documents they come from.',
+      tiers: [
+        {
+          label: 'People',
+          nodes: [{ name: 'Engineers', detail: 'Web chat with cited sources' }],
+        },
+        {
+          label: 'Application',
+          nodes: [
+            { name: 'AnythingLLM', detail: 'Chat interface, workspaces, document ingestion' },
+          ],
+        },
+        {
+          label: 'Local AI · GPU',
+          nodes: [
+            { name: 'Ollama', detail: 'Llama, 4-bit quantized' },
+            { name: 'Embeddings', detail: 'mxbai-embed-large' },
+          ],
+        },
+        {
+          label: 'Storage',
+          nodes: [
+            { name: 'ChromaDB', detail: 'Vector index of the documents' },
+            { name: 'Documents', detail: 'Manuals, standards, internal files' },
+          ],
+        },
+        {
+          label: 'Operations',
+          nodes: [
+            { name: 'Retention service', detail: 'Deletes documents when they expire' },
+            { name: 'Log viewer', detail: 'Readable logs for every service' },
+          ],
+        },
+      ],
+    },
+    pipeline: {
+      title: 'From document to answer',
+      caption:
+        'Documents are indexed once; each question then searches the index and sends only the best matches to the model.',
+      steps: [
+        { name: 'Upload', detail: 'An engineer adds a manual or standard' },
+        { name: 'Extract', detail: 'Text is pulled from the file' },
+        { name: 'Split', detail: 'The text is cut into searchable chunks' },
+        { name: 'Embed', detail: 'Each chunk becomes a vector on the GPU' },
+        { name: 'Store', detail: 'Vectors go into ChromaDB' },
+        { name: 'Ask', detail: 'The question is embedded the same way' },
+        { name: 'Retrieve', detail: 'The closest chunks are selected' },
+        { name: 'Answer', detail: 'Llama answers from them and cites sources', ai: true },
+      ],
+    },
+    decisions: [
+      {
+        title: 'A small, quantized model on one GPU',
+        body: 'A 7–8B Llama model quantized to 4 bits, with a tuned context window and GPU layers, fits in the card’s memory with room for embeddings and answers fast enough for chat.',
+      },
+      {
+        title: 'Proven open-source building blocks',
+        body: 'AnythingLLM and Ollama provide document ingestion, chat and model serving out of the box. The team’s effort went where it mattered: GPU deployment, offline installation and data retention.',
+      },
+      {
+        title: 'Offline by design',
+        body: 'Nothing is downloaded at install time. Images and models are exported on a connected machine and loaded on site, and health checks and startup order make the stack come up on its own.',
+      },
+      {
+        title: 'Data that expires',
+        body: 'Documents uploaded for a task shouldn’t stay forever. I designed and built a service that removes them after their retention period, with retries and a lock so two runs never collide.',
+      },
+    ],
+    role: {
+      labels: ['Built', 'Documented'],
+      led: [
+        'NVIDIA GPU support in the Docker Compose deployment.',
+        'The document-retention service.',
+        'A log tool that turns the services’ output into readable events.',
+        'Configurations for NVIDIA GPUs and for Mac development machines.',
+      ],
+      built: [
+        'The offline installation guides, step by step with screenshots.',
+        'Most of the project README: setup, configuration and operation.',
+      ],
+    },
+    results: [
+      { value: '1', label: 'GPU machine runs the whole stack' },
+      { value: '0', label: 'cloud services needed to run it' },
+      { value: '4-bit', label: 'quantized model, sized to the GPU' },
+      { value: '~10 weeks', label: 'from first commit to handover' },
+    ],
+    learned:
+      'Running AI on-premises trades a cloud bill for operational work: fitting a model in GPU memory, installing without internet and deciding how long data lives. The model was the smallest part. Packaging and documentation are what make it usable by a team that isn’t yours.',
+  },
 }
 
 export const caseStudyIds = Object.keys(caseStudies)
