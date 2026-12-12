@@ -18,7 +18,7 @@ export type CaseStudy = {
     steps: { name: string; detail: string; ai?: boolean }[]
   }
   decisions: { title: string; body: string }[]
-  role: { led: string[]; built: string[] }
+  role: { led: string[]; built: string[]; labels?: [string, string] }
   results: { value: string; label: string }[]
   learned: string
 }
@@ -290,6 +290,129 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
     learned:
       'In industrial IoT the hard part isn’t the cloud, it’s the last meter: every controller brand speaks differently, licenses decide what’s possible, and a machine reporting ACTIVE isn’t always cutting metal. A disconnected machine doesn’t send bad data, it sends nothing, and the OEE logic has to read that silence correctly. And a part counter can’t tell good parts from scrap, so the quality factor needs data from outside the machine.',
+  },
+  'ey-capital-edge': {
+    headline: 'Generative AI inside an M&A transaction platform',
+    intro:
+      'EY Capital Edge is EY’s platform for running mergers, acquisitions and divestitures: workplans, PMO, operating models, transition services agreements (TSAs) and value capture in one place. On a Globant team of about 20 people, I built generative AI features for the consultants who use it: an assistant that answers questions about each project, and generators that draft the documents a deal needs.',
+    facts: [
+      { label: 'Role', value: 'Data Scientist, generative AI' },
+      { label: 'Team', value: '~20 people at Globant' },
+      { label: 'Users', value: 'EY transaction consultants' },
+      { label: 'Stack', value: 'Azure OpenAI · LlamaIndex · Autogen' },
+    ],
+    problem: [
+      'An M&A program produces a mountain of documents: workplans with hundreds of dependent tasks, operating models, and service agreements between the buyer and the seller. Consultants spent days drafting first versions from templates and project data spread across databases and SharePoint.',
+      'The data is also some of the most sensitive a company has. Any AI feature had to answer only with what each consultant is allowed to see, inside the client’s Azure environment.',
+    ],
+    approach: [
+      {
+        title: 'Ask',
+        body: 'An assistant that answers project-specific questions, with agents that pick the right source for each question: project data, documents or the platform’s own records.',
+      },
+      {
+        title: 'Draft',
+        body: 'Five content generators that write first drafts of deal documents, built as multi-agent workflows so each part of a long document gets planned, written and reviewed.',
+      },
+      {
+        title: 'Ground',
+        body: 'A retrieval layer prototype that indexed 4M+ project-document chunks, with live connectors and access rules applied before anything reaches the model.',
+      },
+    ],
+    architecture: {
+      caption:
+        'A simplified view of the parts I worked on. The real platform has many more services; this shows how the AI features fit in.',
+      tiers: [
+        {
+          label: 'People',
+          nodes: [{ name: 'Consultants', detail: 'Deal and transformation teams' }],
+        },
+        {
+          label: 'Platform',
+          nodes: [
+            { name: 'Capital Edge apps', detail: 'PMO, workplans, TSAs, value capture' },
+            { name: 'API layer', detail: 'Azure API Management' },
+          ],
+        },
+        {
+          label: 'AI services',
+          nodes: [
+            { name: 'Orchestrator', detail: 'Routes each request, Azure Functions' },
+            { name: 'Assistant agents', detail: 'LlamaIndex' },
+            { name: 'Content generators', detail: 'Autogen and LlamaIndex Workflows' },
+          ],
+        },
+        {
+          label: 'Models & retrieval',
+          nodes: [
+            { name: 'Azure OpenAI', detail: 'Chat and embedding models' },
+            { name: 'Azure AI Search', detail: 'Hybrid search with access filters' },
+          ],
+        },
+        {
+          label: 'Data',
+          nodes: [
+            { name: 'SQL Server', detail: 'Project and financial data' },
+            { name: 'SharePoint', detail: 'Project documents' },
+            { name: 'Key Vault', detail: 'Secrets and access configuration' },
+          ],
+        },
+      ],
+    },
+    pipeline: {
+      title: 'How a generator drafts a document',
+      caption:
+        'The general pattern behind the generators: split a long document into parts with clear roles, ground each part in project data, and hand the consultant an editable draft.',
+      steps: [
+        { name: 'Request', detail: 'A consultant picks the document type and the project' },
+        { name: 'Gather', detail: 'Project data and related documents are retrieved' },
+        { name: 'Outline', detail: 'An agent plans the sections from the template', ai: true },
+        { name: 'Write', detail: 'Agents draft each section from the evidence', ai: true },
+        { name: 'Review', detail: 'A reviewer agent checks gaps and consistency', ai: true },
+        { name: 'Revise', detail: 'Drafts go back for fixes until they pass', ai: true },
+        { name: 'Assemble', detail: 'Sections are joined in the expected format' },
+        { name: 'Edit', detail: 'The consultant reviews and finishes the draft' },
+      ],
+    },
+    decisions: [
+      {
+        title: 'Agents with roles for long documents',
+        body: 'A single prompt loses structure on a long agreement. Splitting the work into planning, writing and review gave more complete first drafts that needed less editing.',
+      },
+      {
+        title: 'Security before the model',
+        body: 'Access rules are applied in retrieval, so the model only ever sees what the consultant may see. The model is never trusted to hide data on its own.',
+      },
+      {
+        title: 'Live connectors over copies',
+        body: 'Reading project data and documents through live connectors keeps answers current with the deal, instead of relying on exports that go stale.',
+      },
+      {
+        title: 'Small services for live numbers',
+        body: 'The Value Capture, PMO and Operating Model apps got Python microservices (FastAPI on Kubernetes) that expose financial KPIs in real time.',
+      },
+    ],
+    role: {
+      labels: ['Built', 'Improved'],
+      led: [
+        'The design of the project assistant: agents, orchestration and sources.',
+        'Five AI content generators with Autogen and LlamaIndex Workflows.',
+        'The retrieval layer prototype: 4M+ embeddings, live connectors and access rules.',
+        'FastAPI microservices on AKS for the Value Capture, PMO and Operating Model apps.',
+      ],
+      built: [
+        'The TSA generator: prompts and source data for more complete first drafts.',
+        'The Workplan generator: logic that assembles schedules with task dependencies.',
+      ],
+    },
+    results: [
+      { value: 'Days → hours', label: 'to draft a first version of a document' },
+      { value: '5', label: 'AI content generators built' },
+      { value: '4M+', label: 'document embeddings in the retrieval prototype' },
+      { value: '3', label: 'platform apps modernized with live KPIs' },
+    ],
+    learned:
+      'In enterprise AI the model is the easiest part to swap. What makes a feature usable is everything around it: permissions that follow the user, data that stays current, and output shaped like the documents people already work with.',
   },
 }
 

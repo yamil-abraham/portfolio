@@ -161,8 +161,8 @@ export default async function CaseStudyPage({ params }: PageProps<'/projects/[id
           <div className="grid gap-8 sm:grid-cols-2">
             {(
               [
-                ['Led', study.role.led],
-                ['Built hands-on', study.role.built],
+                [study.role.labels?.[0] ?? 'Led', study.role.led],
+                [study.role.labels?.[1] ?? 'Built hands-on', study.role.built],
               ] as const
             ).map(([label, items]) => (
               <div key={label}>
@@ -184,7 +184,9 @@ export default async function CaseStudyPage({ params }: PageProps<'/projects/[id
         </Section>
 
         <Section title="Results">
-          <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <dl
+            className={`grid grid-cols-2 gap-3 ${study.results.length % 3 === 0 ? 'sm:grid-cols-3' : ''}`}
+          >
             {study.results.map((r) => (
               <div
                 key={r.label}
