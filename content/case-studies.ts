@@ -146,9 +146,11 @@ export const caseStudies: Record<string, CaseStudy> = {
     },
     results: [
       { value: '5', label: 'client companies in the closed beta' },
-      { value: '5', label: 'AI engines tracked for citations' },
-      { value: '2,500+', label: 'commits on the web app' },
-      { value: '280+', label: 'unit test files, plus end-to-end suites' },
+      { value: '550+', label: 'websites monitored' },
+      { value: '88,000+', label: 'pages tracked' },
+      { value: '2,800+', label: 'page analyses run by the agent pipeline' },
+      { value: '53,000+', label: 'AI engine citations recorded' },
+      { value: '5', label: 'AI engines tracked' },
     ],
     learned:
       'The hard part of an AI product isn’t the model call. It’s making the output trustworthy: scores that don’t drift, fallbacks when a provider fails, and a way to check every recommendation against what actually happens. And once a product is in clients’ hands, the safe way to change its foundations is in small steps, each one behind a flag and verified before the next.',

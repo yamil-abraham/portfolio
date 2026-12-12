@@ -184,7 +184,7 @@ export default async function CaseStudyPage({ params }: PageProps<'/projects/[id
         </Section>
 
         <Section title="Results">
-          <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {study.results.map((r) => (
               <div
                 key={r.label}
