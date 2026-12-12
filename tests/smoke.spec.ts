@@ -165,7 +165,12 @@ test('a project card opens its case study', async ({ page }) => {
   expect(errors).toEqual([])
 })
 
-test('unknown case studies return 404', async ({ request }) => {
+test('unknown case studies show the not-found page', async ({ request }) => {
+  // The route streams, so the first visit may answer 200 before notFound()
+  // runs; Next.js then marks the page noindex. Later visits answer 404.
   const res = await request.get('/projects/does-not-exist')
-  expect(res.status()).toBe(404)
+  const body = await res.text()
+  expect([200, 404]).toContain(res.status())
+  expect(body).toContain('This page could not be found')
+  expect(body).toContain('noindex')
 })
