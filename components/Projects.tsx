@@ -1,8 +1,10 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, ViewTransition } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { AnimatePresence, motion } from 'motion/react'
+import { caseStudies } from '@/content/case-studies'
 import { projects, type Project, type ProjectCategory } from '@/content/profile'
 import { SectionHeading } from './SectionHeading'
 import { Tags } from './Tags'
@@ -11,6 +13,7 @@ import { ArrowUpRightIcon } from './icons'
 const FILTERS: ('All' | ProjectCategory)[] = ['All', 'AI & LLMs', 'IoT & Edge', 'Embedded']
 
 function ProjectCard({ project }: { project: Project }) {
+  const hasCaseStudy = project.id in caseStudies
   return (
     <motion.article
       layout
@@ -36,15 +39,17 @@ function ProjectCard({ project }: { project: Project }) {
 
       <div className="mt-4 flex flex-col gap-4 sm:flex-row">
         {project.image && (
-          <div className="border-ink-700 h-28 w-full shrink-0 overflow-hidden rounded-lg border sm:w-40">
-            <Image
-              src={project.image}
-              alt=""
-              width={160}
-              height={120}
-              className="h-full w-full object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none"
-            />
-          </div>
+          <ViewTransition name={`project-image-${project.id}`} share="morph" default="none">
+            <div className="border-ink-700 h-28 w-full shrink-0 overflow-hidden rounded-lg border sm:w-40">
+              <Image
+                src={project.image}
+                alt=""
+                width={160}
+                height={120}
+                className="h-full w-full object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none"
+              />
+            </div>
+          </ViewTransition>
         )}
         <dl className="grid flex-1 gap-2 text-sm">
           <div>
@@ -64,9 +69,17 @@ function ProjectCard({ project }: { project: Project }) {
 
       <Tags items={project.tech} label={`Technologies used in ${project.name}`} />
 
-      {project.links && (
+      {(project.links || hasCaseStudy) && (
         <div className="mt-4 flex flex-wrap gap-4">
-          {project.links.map((l) => (
+          {hasCaseStudy && (
+            <Link
+              href={`/projects/${project.id}`}
+              className="bg-gold-400 text-ink-950 hover:bg-gold-300 inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-semibold transition"
+            >
+              Read the case study <span aria-hidden="true">→</span>
+            </Link>
+          )}
+          {project.links?.map((l) => (
             <a
               key={l.href}
               href={l.href}

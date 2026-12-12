@@ -45,3 +45,51 @@ body {
   outline-offset: 3px;
   border-radius: 4px;
 }
+
+/* Case-study architecture: a dot travels down each connector. */
+.flow-line::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--color-gold-400);
+  box-shadow: 0 0 8px var(--color-gold-400);
+  animation: flow-down 1.8s ease-in infinite;
+}
+
+@keyframes flow-down {
+  from {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(1.75rem);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-line::after {
+    animation: none;
+    display: none;
+  }
+}
+
+/* The project image morphs from its card into the case-study hero. */
+::view-transition-group(.morph) {
+  animation-duration: 400ms;
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+@keyframes via-blur {
+  30% {
+    filter: blur(3px);
+  }
+}

@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { caseStudies } from '@/content/case-studies'
 import { motion } from 'motion/react'
 import type { ChatMeta, Source } from '@/lib/chat-meta'
 import { ArrowUpRightIcon } from './icons'
@@ -36,7 +37,8 @@ export function AnswerExtras({
         <div className={`grid gap-2 ${cards.length > 1 ? 'sm:grid-cols-2' : ''}`}>
           {cards.map(({ project: p }) => {
             if (!p) return null
-            const link = p.links?.[0]
+            // A case study beats an outside link: it stays on the site.
+            const link = caseStudies[p.id] ? { href: `/projects/${p.id}` } : p.links?.[0]
             const external = !!link && /^https?:/.test(link.href)
             return (
               <a

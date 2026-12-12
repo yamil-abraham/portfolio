@@ -145,3 +145,27 @@ test('the Konami code unlocks the easter egg', async ({ page }) => {
   }
   await expect(page.getByText('Achievement unlocked')).toBeVisible()
 })
+
+test('a project card opens its case study', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/', { waitUntil: 'networkidle' })
+  await page
+    .locator('#projects')
+    .getByRole('link', { name: /read the case study/i })
+    .first()
+    .click()
+  await expect(page).toHaveURL(/\/projects\/rankabove$/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('RankAbove.ai')
+  for (const title of ['The problem', 'Architecture', 'Key decisions', 'My role', 'Results']) {
+    await expect(page.getByRole('heading', { level: 2, name: title })).toBeVisible()
+  }
+  await page.getByRole('link', { name: /all projects/i }).click()
+  await expect(page).toHaveURL(/\/#projects$/)
+  expect(errors).toEqual([])
+})
+
+test('unknown case studies return 404', async ({ request }) => {
+  const res = await request.get('/projects/does-not-exist')
+  expect(res.status()).toBe(404)
+})
